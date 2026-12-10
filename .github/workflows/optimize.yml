@@ -1,0 +1,55 @@
+# 每次推送新圖片或修改 index.html 時自動執行：
+# 1. 壓縮 images/ 底下的圖片（檔名不變，原地覆蓋）
+# 2. 依 index.html 用到的 class 重新產生 css/tailwind.css
+# 有變動才會自動提交一個 commit 回來，GitHub Pages 會再更新一次網站。
+name: Optimize site
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'images/**'
+      - 'index.html'
+      - 'tailwind.config.js'
+      - 'src/**'
+      - 'scripts/**'
+      - '.github/workflows/optimize.yml'
+  workflow_dispatch: # 也可以在 Actions 頁面手動執行
+
+permissions:
+  contents: write
+
+concurrency:
+  group: optimize
+  cancel-in-progress: false
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 安裝工具
+        run: npm install --no-save --no-package-lock sharp@0.34 tailwindcss@3
+
+      - name: 壓縮圖片
+        run: node scripts/compress-images.mjs images
+
+      - name: 產生 Tailwind CSS
+        run: npx tailwindcss -c tailwind.config.js -i src/tailwind.css -o css/tailwind.css --minify
+
+      - name: 提交變更
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images css/tailwind.css
+          if git diff --cached --quiet; then
+            echo "沒有需要更新的檔案"
+          else
+            git commit -m "自動壓縮圖片 / 更新 CSS"
+            git push
+          fi

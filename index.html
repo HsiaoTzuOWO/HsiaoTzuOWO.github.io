@@ -5,6 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HsiaoTzuOWO個人形象站 | NEO_CREATOR</title>
 
+    <!-- 安全性：限制只有自己網站與 Google Analytics 的腳本能執行，擋掉被注入的外部腳本 -->
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- SEO 與社群分享預覽 (FB / IG / LINE / Discord) -->
+    <meta name="description" content="HsiaoTzuOWO｜科技創作者，分享最新 3C、電競周邊與桌搭。合作產品、優惠碼與最新影片都在這裡。">
+    <meta name="theme-color" content="#050505">
+    <link rel="canonical" href="https://hsiaotzuowo.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HsiaoTzuOWO">
+    <meta property="og:title" content="HsiaoTzuOWO個人形象站 | NEO_CREATOR">
+    <meta property="og:description" content="科技創作者 HsiaoTzuOWO，分享最新 3C、電競周邊與桌搭。合作產品、優惠碼與最新影片都在這裡。">
+    <meta property="og:url" content="https://hsiaotzuowo.github.io/">
+    <meta property="og:image" content="https://hsiaotzuowo.github.io/images/%E9%A0%AD%E8%B2%BC.jpg">
+    <meta property="og:locale" content="zh_TW">
+    <meta name="twitter:card" content="summary">
+
     <!-- 網站圖示 (Favicon) 設定 -->
     <link rel="icon" type="image/png" href="./favicon.png?v=1.0">
     <link rel="apple-touch-icon" href="./favicon.png?v=1.0">
@@ -18,35 +35,12 @@
       gtag('config', 'G-RZM6FDH8TD');
     </script>
     
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind：由 GitHub Actions 依照本頁用到的 class 自動產生（設定檔在 tailwind.config.js） -->
+    <link rel="stylesheet" href="./css/tailwind.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        cyber: { black: '#050505', dark: '#0a0a12', cyan: '#00f3ff', pink: '#ff003c', yellow: '#fcee0a', purple: '#b026ff', gray: '#1a1a24' }
-                    },
-                    fontFamily: {
-                        orbitron: ['Orbitron', 'sans-serif'],
-                        mono: ['"Share Tech Mono"', 'monospace'],
-                    },
-                    animation: {
-                        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'grid-move': 'grid-move 1s linear infinite',
-                    },
-                    keyframes: {
-                        'grid-move': {
-                            '0%': { backgroundPosition: '0 0' },
-                            '100%': { backgroundPosition: '0 50px' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
     <style>
         body {
@@ -76,6 +70,7 @@
         .hover-glow-pink:hover { border-color: #ff003c; box-shadow: 0 0 15px rgba(255, 0, 60, 0.3); }
         .hover-glow-yellow:hover { border-color: #fcee0a; box-shadow: 0 0 15px rgba(252, 238, 10, 0.3); }
         .hover-glow-purple:hover { border-color: #b026ff; box-shadow: 0 0 15px rgba(176, 38, 255, 0.3); }
+        .hover-glow-cyan:hover { border-color: #00f3ff; box-shadow: 0 0 15px rgba(0, 243, 255, 0.3); }
 
         .corner-br {
             position: absolute; bottom: 0; right: 0; width: 15px; height: 15px; background-color: #00f3ff;
@@ -156,7 +151,7 @@
         <div class="relative z-10 flex flex-col items-center">
             <div class="text-cyber-cyan font-orbitron text-5xl font-bold tracking-[0.3em] mb-6 animate-pulse">OWO_OS</div>
             <div class="w-72 h-[3px] bg-cyber-gray overflow-hidden">
-                <div id="loading-bar" class="h-full bg-cyber-cyan w-0 transition-all duration-[2000ms] ease-out shadow-[0_0_15px_#00f3ff]"></div>
+                <div id="loading-bar" class="h-full bg-cyber-cyan w-0 transition-all duration-[1100ms] ease-out shadow-[0_0_15px_#00f3ff]"></div>
             </div>
             <div class="mt-4 text-xs font-mono text-cyber-cyan/90 tracking-widest">CONNECTING TO NETWORK...</div>
         </div>
@@ -165,10 +160,10 @@
     <div class="scanlines"></div>
 
     <div class="fixed bottom-6 left-6 z-50 hidden lg:flex bg-cyber-dark/95 border border-cyber-cyan/50 p-1 rounded backdrop-blur-sm shadow-lg shadow-cyber-cyan/10">
-        <button id="btn-desktop" class="w-10 h-10 flex items-center justify-center text-cyber-cyan bg-cyber-cyan/20 transition-all" title="電腦版預覽">
+        <button id="btn-desktop" aria-label="電腦版預覽" class="w-10 h-10 flex items-center justify-center text-cyber-cyan bg-cyber-cyan/20 transition-all" title="電腦版預覽">
             <i class="fa-solid fa-desktop text-lg"></i>
         </button>
-        <button id="btn-mobile" class="w-10 h-10 flex items-center justify-center text-gray-500 hover:text-cyber-cyan transition-all" title="手機版預覽">
+        <button id="btn-mobile" aria-label="手機版預覽" class="w-10 h-10 flex items-center justify-center text-gray-500 hover:text-cyber-cyan transition-all" title="手機版預覽">
             <i class="fa-solid fa-mobile-screen text-lg"></i>
         </button>
     </div>
@@ -178,16 +173,16 @@
             <div class="w-3 h-3 sm:w-4 sm:h-4 bg-cyber-cyan animate-pulse-fast"></div>
             <span class="font-orbitron font-bold text-cyber-cyan tracking-widest text-base sm:text-lg">SYS.CONNECT</span>
         </div>
-        <div class="text-[10px] sm:text-sm text-cyber-gray-400 font-orbitron shrink-0 whitespace-nowrap">[ STATUS: <span class="text-cyber-yellow font-bold">ONLINE</span> ]</div>
+        <div class="text-[10px] sm:text-sm text-gray-400 font-orbitron shrink-0 whitespace-nowrap">[ STATUS: <span class="text-cyber-yellow font-bold">ONLINE</span> ]</div>
     </header>
 
-    <div id="app-wrapper" class="w-full max-w-7xl mx-auto p-4 md:p-8 relative z-10 opacity-0 transition-opacity duration-700 mx-auto">
+    <div id="app-wrapper" class="w-full max-w-7xl mx-auto p-4 md:p-8 relative z-10 opacity-0 transition-opacity duration-700">
         <main class="layout-wrapper">
             
             <aside class="layout-aside">
                 <div class="cyber-box p-1 box-intro">
                     <div class="relative overflow-hidden border-b border-cyber-cyan intro-avatar transition-all duration-300 group/avatar">
-                        <img src="./images/頭貼.jpg" alt="Profile" class="w-full h-full object-cover filter contrast-125 saturate-50 group-hover/avatar:saturate-150 transition duration-500">
+                        <img src="./images/頭貼.jpg" alt="HsiaoTzuOWO 頭貼" class="w-full h-full object-cover filter contrast-125 saturate-50 group-hover/avatar:saturate-150 transition duration-500">
                         <div class="absolute bottom-2 right-2 bg-cyber-cyan text-cyber-black text-[10px] font-bold px-2 py-0.5 font-orbitron hidden lg:block">IG 35K</div>
                     </div>
                     
@@ -240,8 +235,8 @@
                             </div>
                         </div>
                         <div class="flex gap-1.5 sm:gap-2 shrink-0 ml-auto self-start sm:self-auto">
-                            <button onclick="scrollCarousel(-1)" class="w-8 h-8 sm:w-9 sm:h-9 bg-cyber-black border border-cyber-cyan text-cyber-cyan flex items-center justify-center hover:bg-cyber-cyan hover:text-black transition-colors"><i class="fa-solid fa-chevron-left text-sm"></i></button>
-                            <button onclick="scrollCarousel(1)" class="w-8 h-8 sm:w-9 sm:h-9 bg-cyber-black border border-cyber-cyan text-cyber-cyan flex items-center justify-center hover:bg-cyber-cyan hover:text-black transition-colors"><i class="fa-solid fa-chevron-right text-sm"></i></button>
+                            <button onclick="scrollCarousel(-1)" aria-label="上一部影片" class="w-8 h-8 sm:w-9 sm:h-9 bg-cyber-black border border-cyber-cyan text-cyber-cyan flex items-center justify-center hover:bg-cyber-cyan hover:text-black transition-colors"><i class="fa-solid fa-chevron-left text-sm"></i></button>
+                            <button onclick="scrollCarousel(1)" aria-label="下一部影片" class="w-8 h-8 sm:w-9 sm:h-9 bg-cyber-black border border-cyber-cyan text-cyber-cyan flex items-center justify-center hover:bg-cyber-cyan hover:text-black transition-colors"><i class="fa-solid fa-chevron-right text-sm"></i></button>
                         </div>
                     </div>
                     
@@ -259,16 +254,16 @@
                         <span class="font-mono text-[10px] opacity-80 text-gray-300 font-normal shrink-0">// 通訊連線</span>
                     </div>
                     <div class="flex flex-row gap-4 sm:gap-6 items-center justify-center h-full relative z-50">
-                        <a href="https://www.facebook.com/HsiaoTzuOWO" target="_blank" class="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center rounded-full border-2 border-cyber-gray hover:border-cyber-purple hover:text-cyber-purple transition-all bg-cyber-dark hover:scale-110">
+                        <a href="https://www.facebook.com/HsiaoTzuOWO" aria-label="Facebook" target="_blank" rel="noopener noreferrer" class="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center rounded-full border-2 border-cyber-gray hover:border-cyber-purple hover:text-cyber-purple transition-all bg-cyber-dark hover:scale-110">
                             <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-current" viewBox="0 0 320 512"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>
                         </a>
-                        <a href="https://www.youtube.com/@HsiaoTzuOWO" target="_blank" class="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center rounded-full border-2 border-cyber-gray hover:border-cyber-purple hover:text-cyber-purple transition-all bg-cyber-dark hover:scale-110">
+                        <a href="https://www.youtube.com/@HsiaoTzuOWO" aria-label="YouTube" target="_blank" rel="noopener noreferrer" class="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center rounded-full border-2 border-cyber-gray hover:border-cyber-purple hover:text-cyber-purple transition-all bg-cyber-dark hover:scale-110">
                             <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-current" viewBox="0 0 576 512"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg>
                         </a>
-                        <a href="https://www.instagram.com/hsiaotzuowo_/" target="_blank" class="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center rounded-full border-2 border-cyber-gray hover:border-cyber-purple hover:text-cyber-purple transition-all bg-cyber-dark hover:scale-110">
+                        <a href="https://www.instagram.com/hsiaotzuowo_/" aria-label="Instagram" target="_blank" rel="noopener noreferrer" class="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center rounded-full border-2 border-cyber-gray hover:border-cyber-purple hover:text-cyber-purple transition-all bg-cyber-dark hover:scale-110">
                             <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-current" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
                         </a>
-                        <a href="https://www.tiktok.com/@hsiaotzuowo" target="_blank" class="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center rounded-full border-2 border-cyber-gray hover:border-cyber-purple hover:text-cyber-purple transition-all bg-cyber-dark hover:scale-110">
+                        <a href="https://www.tiktok.com/@hsiaotzuowo" aria-label="TikTok" target="_blank" rel="noopener noreferrer" class="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center rounded-full border-2 border-cyber-gray hover:border-cyber-purple hover:text-cyber-purple transition-all bg-cyber-dark hover:scale-110">
                             <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-current" viewBox="0 0 448 512"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg>
                         </a>
                     </div>
@@ -306,8 +301,8 @@
                                 <span class="font-mono text-[9px] sm:text-xs text-gray-300 font-normal shrink-0 w-full sm:w-auto mt-1 sm:mt-0">// 合作產品</span>
                             </div>
                             <div class="flex gap-1.5 sm:gap-2 shrink-0 ml-auto self-start sm:self-auto">
-                                <button onclick="changePage('current', -1)" class="w-8 h-8 sm:w-9 sm:h-9 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors"><i class="fa-solid fa-chevron-left text-sm"></i></button>
-                                <button onclick="changePage('current', 1)" class="w-8 h-8 sm:w-9 sm:h-9 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors"><i class="fa-solid fa-chevron-right text-sm"></i></button>
+                                <button onclick="changePage('current', -1)" aria-label="上一頁" class="w-8 h-8 sm:w-9 sm:h-9 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors"><i class="fa-solid fa-chevron-left text-sm"></i></button>
+                                <button onclick="changePage('current', 1)" aria-label="下一頁" class="w-8 h-8 sm:w-9 sm:h-9 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors"><i class="fa-solid fa-chevron-right text-sm"></i></button>
                             </div>
                         </div>
                         
@@ -327,8 +322,8 @@
                             <div class="flex flex-nowrap items-center justify-between border-b border-cyber-gray/50 pb-3 mb-4 gap-3">
                                 <div id="collab-tabs" class="flex gap-2 overflow-x-auto scrollbar-hide flex-1"></div>
                                 <div class="flex gap-1.5 sm:gap-2 shrink-0 ml-auto">
-                                    <button onclick="changePage('past', -1)" class="w-8 h-8 sm:w-9 sm:h-9 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors"><i class="fa-solid fa-chevron-left text-sm"></i></button>
-                                    <button onclick="changePage('past', 1)" class="w-8 h-8 sm:w-9 sm:h-9 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors"><i class="fa-solid fa-chevron-right text-sm"></i></button>
+                                    <button onclick="changePage('past', -1)" aria-label="上一頁" class="w-8 h-8 sm:w-9 sm:h-9 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors"><i class="fa-solid fa-chevron-left text-sm"></i></button>
+                                    <button onclick="changePage('past', 1)" aria-label="下一頁" class="w-8 h-8 sm:w-9 sm:h-9 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors"><i class="fa-solid fa-chevron-right text-sm"></i></button>
                                 </div>
                             </div>
                             
@@ -342,7 +337,7 @@
         </main>
     </div>
 
-    <footer class="w-full text-center py-6 text-xs tracking-widest text-cyber-gray-400 font-mono relative z-10 mt-auto border-t border-cyber-gray bg-cyber-black">
+    <footer class="w-full text-center py-6 text-xs tracking-widest text-gray-400 font-mono relative z-10 mt-auto border-t border-cyber-gray bg-cyber-black">
         <p>© 2026 HsiaoTzuOWO. ALL RIGHTS RESERVED.</p>
     </footer>
 
@@ -361,15 +356,15 @@
             if (app) app.style.opacity = '1';
         }
 
-        window.onload = () => {
+        // 不再等所有圖片載完 (window.onload)，頁面結構好了就開始跑進度條，約 1.2 秒後進入網站
+        document.addEventListener('DOMContentLoaded', () => {
             const bar = document.getElementById('loading-bar');
-            if (bar) setTimeout(() => { bar.style.width = '100%'; }, 100);
-            // 2.1 秒後必定移除 Loading
-            setTimeout(removeLoadingScreen, 2100);
-        };
+            if (bar) setTimeout(() => { bar.style.width = '100%'; }, 50);
+            setTimeout(removeLoadingScreen, 1200);
+        });
 
-        // 雙重保險：如果 window.onload 因為某些原因沒觸發，3秒後也強制移除
-        setTimeout(removeLoadingScreen, 3000);
+        // 雙重保險：任何原因卡住，2.5 秒後也強制移除
+        setTimeout(removeLoadingScreen, 2500);
 
         /* ================= 2. 設備切換邏輯 ================= */
         const btnMobile = document.getElementById('btn-mobile');
@@ -403,19 +398,39 @@
         };
 
         /* ================= 3. 優惠碼複製與郵件處理功能 ================= */
+        function showCopyNotice(message) {
+            const notice = document.createElement('div');
+            notice.textContent = message;
+            notice.className = 'fixed bottom-20 left-1/2 -translate-x-1/2 bg-cyber-yellow text-cyber-black font-orbitron font-bold text-sm px-6 py-3 z-50 animate-pulse rounded shadow-lg shadow-cyber-yellow/50 tracking-wider';
+            document.body.appendChild(notice);
+            setTimeout(() => notice.remove(), 1800);
+        }
+
         function copyToClipboard(text, event) {
             if(event) { event.preventDefault(); event.stopPropagation(); }
-            navigator.clipboard.writeText(text).then(() => {
-                const notice = document.createElement('div');
-                notice.innerText = 'COPIED: ' + text;
-                notice.className = 'fixed bottom-20 left-1/2 -translate-x-1/2 bg-cyber-yellow text-cyber-black font-orbitron font-bold text-sm px-6 py-3 z-50 animate-pulse rounded shadow-lg shadow-cyber-yellow/50 tracking-wider';
-                document.body.appendChild(notice);
-                setTimeout(() => notice.remove(), 1500);
-            });
+            const fallback = () => {
+                // 舊瀏覽器或權限被拒時的備用複製方式
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed'; ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                let ok = false;
+                try { ok = document.execCommand('copy'); } catch (e) {}
+                ta.remove();
+                showCopyNotice(ok ? 'COPIED: ' + text : 'CODE: ' + text);
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => showCopyNotice('COPIED: ' + text), fallback);
+            } else {
+                fallback();
+            }
         }
 
         function handleMailClick(event) {
-            const isMobile = window.innerWidth <= 768 || ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+            // 以「主要輸入裝置是不是手指」判斷，避免有觸控螢幕的筆電被當成手機
+            const isMobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768;
             const email = 'HsiaoTzuOWO@gmail.com';
             
             if (isMobile) {
@@ -429,6 +444,28 @@
         /* ================= 4. 合作卡片資料區 ================= */
         function getItemsPerPage() {
             return document.body.classList.contains('force-mobile') || window.innerWidth < 1024 ? 4 : 8;
+        }
+
+        // 把文字轉成安全的 HTML，避免資料裡的 < > " ' 被當成程式碼執行 (XSS 防護)
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        }
+
+        // 只接受 http(s) 與站內相對路徑的連結，擋掉 javascript: 之類的危險網址
+        function safeUrl(url, fallback = '#') {
+            const raw = String(url ?? '').trim();
+            if (!raw || raw === '#') return fallback;
+            try {
+                const parsed = new URL(raw, window.location.href);
+                return ['http:', 'https:'].includes(parsed.protocol) ? parsed.href : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        // 名稱空白的項目（例如新增用模板）不顯示
+        function getItems(year) {
+            return (collabData[year] || []).filter(item => item.name && item.name.trim() !== '');
         }
 
         const pageState = { current: 1, past: 1 };
@@ -469,15 +506,16 @@
                 { type: "SOFTWARE", name: "沉浸式翻譯", desc: "", image: "https://placehold.co/400x400/1a1a24/ff003c?text=Immersive Translate", promoCode: "owo09", link: "https://reurl.cc/ovQDNj" },
                 { type: "SOFTWARE", name: "Deevid AI", desc: "", image: "https://placehold.co/400x400/1a1a24/ff003c?text=Deevid AI", promoCode: null, link: "https://deevid.ai/?fpr=hsiaotzuowo" },
                 { type: "TEACH", name: "分解咒語", desc: "", image: "https://placehold.co/400x400/1a1a24/b026ff?text=TEACH", promoCode: null, link: "https://hsiaotzuowo.notion.site/2fe9071f042680748763ce68965c9709?source=copy_link" },
-                { type: "PRODUCT", name: "MSI MAG X870E TOMAHAWK MAX PZ", desc: "./images/Cooperation/", image: "./images/Cooperation/MAG X870E TOMAHAWK MAX WIFI PZ.png", promoCode: null, link: "https://tw.msi.com/Motherboard/MAG-X870E-TOMAHAWK-MAX-WIFI-PZZ" },
+                { type: "PRODUCT", name: "MSI MAG X870E TOMAHAWK MAX PZ", desc: "", image: "./images/Cooperation/MAG X870E TOMAHAWK MAX WIFI PZ.png", promoCode: null, link: "https://tw.msi.com/Motherboard/MAG-X870E-TOMAHAWK-MAX-WIFI-PZZ" },
                 { type: "SOFTWARE", name: "GitMind", desc: "AI Excel 轉心智圖與簡報", image: "https://placehold.co/400x400/1a1a24/ff003c?text=GitMind", promoCode: null, link: "https://gitmind.com/tw/ai-excel-summarizer" },
                 { type: "TEACH", name: "分析方式", desc: "", image: "https://placehold.co/400x400/1a1a24/b026ff?text=TEACH", promoCode: null, link: "https://hsiaotzuowo.notion.site/2ea9071f042680dc978fdf65d4ad1b8d?source=copy_link" },
                 { type: "PRODUCT", name: "ROG Falchion Ace 75 HE", desc: "磁軸電競鍵盤", image: "./images/Cooperation/ROG Falchion Ace 75 HE.png", promoCode: null, link: "https://tw.rog.gg/FalchionAce75HE" },
+                // ↓ 新增產品用的模板：複製這一行貼到上面再填內容。名稱 (name) 空白的項目不會顯示在網頁上
                 { type: "PRODUCT", name: "", desc: "", image: "https://placehold.co/400x400/1a1a24/ff003c?text=X", promoCode: null, link: "#" },
             ],
             "2025": [
                 { type: "PRODUCT", name: "Clustrs 客製化玻璃墊", image: "https://placehold.co/400x400/1a1a24/b026ff?text=Clustrs", desc: "", promoCode: null, link: "https://theclustrs.com/OWO" },
-                { type: "TEACH", name: "Clustrs 客教學製化", image: "https://placehold.co/400x400/1a1a24/b026ff?text=TEACH", desc: " ", promoCode: null, link: "https://www.notion.so/hsiaotzuowo/Clustrs-2dc9071f042680ed881bfe15b64b2a18?v=2909071f0426806bbdf7000cea4920d2" },
+                { type: "TEACH", name: "Clustrs 客製化教學", image: "https://placehold.co/400x400/1a1a24/b026ff?text=TEACH", desc: " ", promoCode: null, link: "https://www.notion.so/hsiaotzuowo/Clustrs-2dc9071f042680ed881bfe15b64b2a18?v=2909071f0426806bbdf7000cea4920d2" },
                 { type: "SOFTWARE", name: "DeskIn", image: "https://placehold.co/400x400/1a1a24/ff003c?text=DeskIn", desc: "使用折扣碼，首月 5 折解鎖遊戲版！年付享 8 折！", promoCode: "HSIAO", link: "https://deskin.io/zh/pricing/deskin-personal" },
                 { type: "SOFTWARE", name: "Proactor AI", image: "https://placehold.co/400x400/1a1a24/ff003c?text=AI", desc: " ", promoCode: null, link: "https://proactor.ai/" },
                 { type: "SOFTWARE", name: "‎Kuli Kuli", image: "https://placehold.co/400x400/1a1a24/ff003c?text=Kuli Kuli", desc: "App Store", promoCode: null, link: "https://apps.apple.com/tw/app/kuli-kuli-ai%E8%8F%9C%E5%96%AE%E8%97%A5%E5%A6%9D%E7%BF%BB%E8%AD%AF%E5%B0%88%E5%AE%B6/id6458146511" },
@@ -489,10 +527,10 @@
                 { type: "PRODUCT", name: "MSI MEG Ai1600T PCIE5", image: "./images/Past collaborations/2025/MEG Ai1600T PCIE5.png", desc: " ", promoCode: null, link: "https://tw.msi.com/Power-Supply/MEG-Ai1600T-PCIE5" },
                 { type: "PRODUCT", name: "MSI MAG CORELIQUID A15", image: "./images/Past collaborations/2025/MAG CORELIQUID A15 360.png", desc: " ", promoCode: null, link: "https://tw.msi.com/Liquid-Cooling/MAG-CORELIQUID-A15-360" },
                 { type: "PRODUCT", name: "MSI MPG VELOX 300R AIRFLOW PZ", image: "./images/Past collaborations/2025/MPG VELOX 300R AIRFLOW PZ.png", desc: " ", promoCode: null, link: "https://tw.msi.com/PC-Case/MPG-VELOX-300R-AIRFLOW-PZ" },
-                { type: "SOFTWARE", name: "AirDroid Cast", image: "https://placehold.co/400x400/1a1a24/ff003c?text=AirDorid", desc: "85折折扣碼", promoCode: "TWKOLCAST", link: "https://www.airdroid.com/zh-tw/download/airdroid-cast/?utm_source=TikTok_HsiaoTzuOWO&utm_medium=Influencer&utm_campaign=RN&utm_term=Cast2503,download" }
+                { type: "SOFTWARE", name: "AirDroid Cast", image: "https://placehold.co/400x400/1a1a24/ff003c?text=AirDroid", desc: "85折折扣碼", promoCode: "TWKOLCAST", link: "https://www.airdroid.com/zh-tw/download/airdroid-cast/?utm_source=TikTok_HsiaoTzuOWO&utm_medium=Influencer&utm_campaign=RN&utm_term=Cast2503,download" }
             ],
             "2024": [
-                { type: "SOFTWARE", name: "AirDroid", image: "https://placehold.co/400x400/1a1a24/ff003c?text=AirDorid", desc: "跨裝置無線傳檔、遠端控制", promoCode: null, link: "https://www.airdroid.com/zh-tw/?sscid=11k9_enmnq&utm_source=ShareASale&utm_medium=Affiliate&utm_campaign=3369975" },
+                { type: "SOFTWARE", name: "AirDroid", image: "https://placehold.co/400x400/1a1a24/ff003c?text=AirDroid", desc: "跨裝置無線傳檔、遠端控制", promoCode: null, link: "https://www.airdroid.com/zh-tw/?sscid=11k9_enmnq&utm_source=ShareASale&utm_medium=Affiliate&utm_campaign=3369975" },
                 { type: "PRODUCT", name: "GravaStar Mercury K1", image: "./images/Past collaborations/2024/MercuryK1Pro.png", desc: " ", promoCode: null, link: "https://zoeao.com.tw/m31pE" },
                 { type: "PRODUCT", name: "Mistel MD750 Delight", image: "./images/Past collaborations/2024/MD750Delight.png", desc: " ", promoCode: null, link: "https://mistelkeyboard.com/products/afa0bbb1966c119f8b26b4f071618e31" },
                 { type: "PRODUCT", name: "POJUN PQ01", image: "./images/Past collaborations/2024/PQ01.png", desc: "", promoCode: null, link: "https://www.pojunshop.com/products/pq01-%E6%98%9F%E7%A9%BA%E6%A9%9F%E6%A2%B0%E5%BC%8F%E9%8D%B5%E7%9B%A4" },
@@ -528,8 +566,8 @@
         function createCollabCard(item) {
             const promoHTML = item.promoCode ? `
                 <div class="mt-auto flex-shrink-0 flex items-center justify-between bg-cyber-dark border border-cyber-yellow/50 pl-2 sm:pl-3 pr-1.5 sm:pr-2 py-0.5 sm:py-1 rounded-sm shadow-inner shadow-cyber-yellow/10">
-                    <span class="font-mono text-[9px] sm:text-xs font-bold text-cyber-yellow tracking-wider truncate mr-1">CODE: ${item.promoCode}</span>
-                    <button onclick="copyToClipboard('${item.promoCode}', event)" class="text-cyber-yellow hover:text-white p-1 border-l border-cyber-yellow/50 pl-1.5 sm:pl-2"><i class="fa-regular fa-clone text-xs sm:text-sm"></i></button>
+                    <span class="font-mono text-[9px] sm:text-xs font-bold text-cyber-yellow tracking-wider truncate mr-1">CODE: ${escapeHTML(item.promoCode)}</span>
+                    <button type="button" data-copy-code aria-label="複製優惠碼" class="text-cyber-yellow hover:text-white p-1 border-l border-cyber-yellow/50 pl-1.5 sm:pl-2"><i class="fa-regular fa-clone text-xs sm:text-sm"></i></button>
                 </div>
             ` : '';
 
@@ -537,42 +575,49 @@
             // title 移除 mb 節省高度
             const titleClass = isDescEmpty ? "text-white font-black text-lg sm:text-xl tracking-wide line-clamp-2 group-hover:text-cyber-cyan transition-colors" : "text-white font-bold text-sm sm:text-base truncate group-hover:text-cyber-cyan mb-0 transition-colors";
             // desc 變小、行高變窄、移除 mb-1 變成 mb-0，徹底讓出空間
-            const descHTML = isDescEmpty ? "" : `<p class="text-[10px] sm:text-[11px] text-gray-300 line-clamp-2 leading-tight flex-shrink-0 mb-0 font-medium">${item.desc}</p>`;
+            const descHTML = isDescEmpty ? "" : `<p class="text-[10px] sm:text-[11px] text-gray-300 line-clamp-2 leading-tight flex-shrink-0 mb-0 font-medium">${escapeHTML(item.desc)}</p>`;
 
             const fallbackImg = `onerror="this.onerror=null;this.src='https://placehold.co/400x400/1a1a24/ffffff?text=NO+IMAGE';"`;
 
-            const card = document.createElement('a');
-            card.href = item.link;
+            // 有連結就用 <a> 開新分頁；沒有連結 (#) 就只是一般卡片，點了不會跳回頁首
+            const link = safeUrl(item.link, null);
+            const card = document.createElement(link ? 'a' : 'div');
+            if (link) {
+                card.href = link;
+                card.target = '_blank';
+                card.rel = 'noopener noreferrer';
+            }
             card.className = "flex flex-row bg-cyber-gray/40 border border-cyber-gray/80 hover:border-cyber-cyan transition h-[120px] group overflow-hidden w-full";
-            
-            // 加入 onclick 事件發送 GA4 custom event，透過 encodeURIComponent 避免單引號與跳脫字元導致的語法錯誤
-            card.setAttribute('onclick', `trackProductClick('${encodeURIComponent(item.name)}', '${item.type}')`);
+
+            // GA4 點擊追蹤（用 addEventListener，不再把產品名稱塞進 onclick 字串）
+            card.addEventListener('click', () => trackProductClick(item.name, item.type));
 
             card.innerHTML = `
                 <div class="w-[100px] sm:w-[120px] flex-shrink-0 relative border-r border-cyber-gray/80 bg-cyber-black overflow-hidden">
-                    <img src="${item.image}" ${fallbackImg} class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition duration-500">
-                    <div class="absolute top-0 left-0 bg-cyber-dark/95 px-1.5 py-0.5 text-[9px] text-cyber-cyan border-b border-r border-cyber-cyan/60 font-orbitron font-bold tracking-wider">${item.type}</div>
+                    <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" loading="lazy" decoding="async" ${fallbackImg} class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition duration-500">
+                    <div class="absolute top-0 left-0 bg-cyber-dark/95 px-1.5 py-0.5 text-[9px] text-cyber-cyan border-b border-r border-cyber-cyan/60 font-orbitron font-bold tracking-wider">${escapeHTML(item.type)}</div>
                 </div>
                 <!-- 縮小了上下 padding (py-2.5 -> py-2) 爭取空間 -->
                 <div class="py-2 px-2.5 sm:px-3 flex flex-col flex-1 min-w-0">
                     <!-- 加入 min-h-0 是最重要的！它可以允許 flexbox 收縮而不會被過長的兩行字強硬撐破邊界 -->
                     <div class="flex-grow flex flex-col ${isDescEmpty ? 'justify-center pb-1' : 'justify-start'} overflow-hidden min-h-0">
-                        <h4 class="${titleClass}">${item.name}</h4>
+                        <h4 class="${titleClass}">${escapeHTML(item.name)}</h4>
                         ${descHTML}
                     </div>
                     ${promoHTML}
                 </div>
             `;
+
+            const copyBtn = card.querySelector('[data-copy-code]');
+            if (copyBtn) copyBtn.addEventListener('click', (e) => copyToClipboard(item.promoCode, e));
             return card;
         }
 
         // ====================================================================
         // GA4 追蹤產品點擊事件
         // ====================================================================
-        function trackProductClick(encodedName, productType) {
+        function trackProductClick(productName, productType) {
             try {
-                // 將編碼過的名稱還原，確保傳送給 GA4 的名稱是正確的
-                const productName = decodeURIComponent(encodedName);
                 if(typeof gtag === 'function') {
                     gtag('event', 'click_product', {
                         'event_category': 'Collab Product',
@@ -606,7 +651,7 @@
         function loadGridContent(section) {
             const isCurrent = section === 'current';
             const year = isCurrent ? "2026" : currentPastYear;
-            const items = collabData[year] || [];
+            const items = getItems(year);
             
             const container = document.getElementById(`${section}-collab-content`);
             container.innerHTML = '';
@@ -632,7 +677,7 @@
             animateGridLoad(section, () => {
                 const year = section === 'current' ? '2026' : currentPastYear;
                 const limit = getItemsPerPage();
-                const maxPage = Math.ceil((collabData[year]?.length || 0) / limit) || 1;
+                const maxPage = Math.ceil(getItems(year).length / limit) || 1;
                 
                 pageState[section] += delta;
                 
@@ -654,29 +699,83 @@
             carousel.scrollBy({ left: direction * (carousel.clientWidth * 0.7), behavior: 'smooth' });
         }
 
+        const YT_CHANNEL_URL = 'https://www.youtube.com/@HsiaoTzuOWO';
+        const NO_IMAGE = 'https://placehold.co/1920x1080/1a1a24/ffffff?text=NO+IMAGE';
+
+        // 影片資料來自第三方代理服務，不能完全信任：連結只接受 YouTube 網域，縮圖只接受 https
+        function safeYouTubeUrl(url) {
+            try {
+                const u = new URL(url);
+                const okHost = ['www.youtube.com', 'youtube.com', 'm.youtube.com', 'youtu.be'].includes(u.hostname);
+                return u.protocol === 'https:' && okHost ? u.href : YT_CHANNEL_URL;
+            } catch (e) {
+                return YT_CHANNEL_URL;
+            }
+        }
+
         function renderYouTubeVideos(videos) {
             carousel.innerHTML = '';
             videos.forEach(video => {
                 const card = document.createElement('a');
-                card.href = video.link; card.target = "_blank";
-                
+                card.href = safeYouTubeUrl(video.link);
+                card.target = '_blank';
+                card.rel = 'noopener noreferrer';
+
                 const aspectClass = video.isShorts ? 'aspect-[9/16]' : 'aspect-video';
-                
                 card.className = `h-full shrink-0 snap-center relative block group border-2 border-cyber-gray hover:border-cyber-cyan transition-all overflow-hidden bg-cyber-black ${aspectClass}`;
 
-                // 如果是我們自己解析出來有 videoId 的，就使用高畫質 hqdefault 確保 Shorts 不破圖；否則用 API 給的
-                const imgSrc = video.videoId ? `https://i.ytimg.com/vi/${video.videoId}/hqdefault.jpg` : video.thumbnail;
-                const fallbackImg = `onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/1a1a24/ffffff?text=NO+IMAGE';"`;
+                // 全部用 DOM API + textContent 建立，標題裡就算有 HTML 也只會被當成文字 (XSS 防護)
+                const img = document.createElement('img');
+                // 有解析出 videoId 就用 hqdefault 確保 Shorts 不破圖；否則用 API 給的縮圖
+                img.src = video.videoId ? `https://i.ytimg.com/vi/${video.videoId}/hqdefault.jpg` : safeUrl(video.thumbnail, NO_IMAGE);
+                img.alt = video.title || '';
+                img.loading = 'lazy';
+                img.decoding = 'async';
+                img.className = 'w-full h-full object-cover opacity-70 group-hover:opacity-100 transition duration-500';
+                img.addEventListener('error', () => { img.src = NO_IMAGE; }, { once: true });
 
-                card.innerHTML = `
-                    <img src="${imgSrc}" ${fallbackImg} class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition duration-500">
-                    <div class="absolute bottom-0 left-0 w-full p-2 sm:p-3 bg-gradient-to-t from-black via-black/80 to-transparent pointer-events-none">
-                        <div class="text-[9px] sm:text-[10px] text-cyber-cyan font-mono bg-black/70 inline-block px-1.5 py-0.5 mb-1 sm:mb-1.5 font-bold tracking-widest">${video.pubDate}</div>
-                        <h3 class="font-orbitron font-bold text-xs sm:text-sm text-white group-hover:text-cyber-cyan line-clamp-2 leading-tight">${video.title}</h3>
-                    </div>
-                `;
+                const overlay = document.createElement('div');
+                overlay.className = 'absolute bottom-0 left-0 w-full p-2 sm:p-3 bg-gradient-to-t from-black via-black/80 to-transparent pointer-events-none';
+
+                const date = document.createElement('div');
+                date.className = 'text-[9px] sm:text-[10px] text-cyber-cyan font-mono bg-black/70 inline-block px-1.5 py-0.5 mb-1 sm:mb-1.5 font-bold tracking-widest';
+                date.textContent = video.pubDate || '';
+
+                const title = document.createElement('h3');
+                title.className = 'font-orbitron font-bold text-xs sm:text-sm text-white group-hover:text-cyber-cyan line-clamp-2 leading-tight';
+                title.textContent = video.title || '';
+
+                overlay.append(date, title);
+                card.append(img, overlay);
                 carousel.appendChild(card);
             });
+        }
+
+        // 兩個來源都失敗時：不再顯示假影片，改成一張「前往頻道」卡片
+        function renderYouTubeFallback() {
+            carousel.innerHTML = '';
+            const card = document.createElement('a');
+            card.href = YT_CHANNEL_URL;
+            card.target = '_blank';
+            card.rel = 'noopener noreferrer';
+            card.className = 'h-full w-full flex flex-col items-center justify-center gap-3 border-2 border-dashed border-cyber-gray hover:border-cyber-cyan text-gray-300 hover:text-cyber-cyan transition-all bg-cyber-black';
+            card.innerHTML = `
+                <svg class="w-10 h-10 fill-current text-red-500" viewBox="0 0 576 512" aria-hidden="true"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg>
+                <span class="font-orbitron font-bold tracking-widest text-sm">OPEN_CHANNEL</span>
+                <span class="font-mono text-xs opacity-80">// 前往 YouTube 頻道看最新影片</span>
+            `;
+            carousel.appendChild(card);
+        }
+
+        // fetch 加上逾時，避免代理服務當機時讓訪客等十幾秒
+        async function fetchWithTimeout(url, ms = 5000) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), ms);
+            try {
+                return await fetch(url, { signal: controller.signal });
+            } finally {
+                clearTimeout(timer);
+            }
         }
 
         async function fetchYouTubeFeed() {
@@ -690,76 +789,64 @@
                 return match ? match[1] : null;
             };
 
-            // 引擎 1：解析原始 XML (解決第三方 API 頻率限制)
-            const fetchViaAllOrigins = async () => {
-                const PROXY_URL = `https://api.allorigins.win/raw?url=${encodeURIComponent(RSS_URL)}`;
-                const response = await fetch(PROXY_URL);
-                if (!response.ok) throw new Error('Primary API Failed');
-                
-                const xmlText = await response.text();
-                const parser = new DOMParser();
-                const xmlDoc = parser.parseFromString(xmlText, "text/xml");
-                const entries = Array.from(xmlDoc.querySelectorAll("entry")).slice(0, 5);
-                
-                if (entries.length === 0) throw new Error('No videos found');
-                
-                return entries.map(entry => {
-                    const title = entry.querySelector("title").textContent;
-                    const link = entry.querySelector("link").getAttribute("href");
-                    const published = entry.querySelector("published").textContent;
-                    const pubDate = new Date(published).toISOString().split('T')[0];
-                    const isShorts = title.toLowerCase().includes('#shorts');
-                    const videoId = extractVideoID(link);
-                    
-                    return { title, link, pubDate, isShorts, videoId, thumbnail: '' };
+            // Shorts 判斷：網址是 /shorts/ 或標題有 #shorts
+            const detectShorts = (title, link) => /\/shorts\//.test(link) || title.toLowerCase().includes('#shorts');
+
+            // 引擎 1：RSS2JSON（實測較穩定，放第一順位）
+            const fetchViaRss2Json = async () => {
+                const API_URL = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(RSS_URL)}`;
+                const response = await fetchWithTimeout(API_URL);
+                if (!response.ok) throw new Error('rss2json failed');
+
+                const data = await response.json();
+                if (data.status !== 'ok' || !Array.isArray(data.items) || data.items.length === 0) throw new Error('No items found');
+
+                return data.items.slice(0, 5).map(item => {
+                    const title = String(item.title || '');
+                    const link = String(item.link || '');
+                    const pubDate = String(item.pubDate || '').split(' ')[0];
+                    return { title, link, pubDate, isShorts: detectShorts(title, link), videoId: extractVideoID(link), thumbnail: item.thumbnail };
                 });
             };
 
-            // 引擎 2：使用 RSS2JSON (備用方案)
-            const fetchViaRss2Json = async () => {
-                const API_URL = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(RSS_URL)}`;
-                const response = await fetch(API_URL);
-                if (!response.ok) throw new Error('Secondary API Failed');
-                
-                const data = await response.json();
-                if (data.status !== 'ok' || !data.items || data.items.length === 0) throw new Error('No items found');
-                
-                return data.items.slice(0, 5).map(item => {
-                    const title = item.title;
-                    const link = item.link;
-                    const pubDate = item.pubDate.split(' ')[0];
-                    const isShorts = title.toLowerCase().includes('#shorts');
-                    const videoId = extractVideoID(link);
-                    
-                    return { title, link, pubDate, isShorts, videoId, thumbnail: item.thumbnail };
+            // 引擎 2：透過 allorigins 抓原始 XML（備用）
+            const fetchViaAllOrigins = async () => {
+                const PROXY_URL = `https://api.allorigins.win/raw?url=${encodeURIComponent(RSS_URL)}`;
+                const response = await fetchWithTimeout(PROXY_URL);
+                if (!response.ok) throw new Error('allorigins failed');
+
+                const xmlDoc = new DOMParser().parseFromString(await response.text(), "text/xml");
+                const entries = Array.from(xmlDoc.querySelectorAll("entry")).slice(0, 5);
+                if (entries.length === 0) throw new Error('No videos found');
+
+                return entries.map(entry => {
+                    const title = entry.querySelector("title")?.textContent || '';
+                    const link = entry.querySelector("link")?.getAttribute("href") || '';
+                    const published = entry.querySelector("published")?.textContent;
+                    const date = published ? new Date(published) : null;
+                    const pubDate = date && !isNaN(date) ? date.toISOString().split('T')[0] : '';
+                    return { title, link, pubDate, isShorts: detectShorts(title, link), videoId: extractVideoID(link), thumbnail: '' };
                 });
             };
 
             try {
                 let latestVideos;
                 try {
-                    latestVideos = await fetchViaAllOrigins();
+                    latestVideos = await fetchViaRss2Json();
                 } catch (err) {
                     console.warn('[NEO_OS] Primary YouTube API failed, switching to secondary...', err);
-                    latestVideos = await fetchViaRss2Json();
+                    latestVideos = await fetchViaAllOrigins();
                 }
 
                 renderYouTubeVideos(latestVideos);
-                statusEl.innerText = 'SYNC_COMPLETE';
+                statusEl.textContent = 'SYNC_COMPLETE';
                 statusEl.classList.replace('text-cyber-yellow', 'text-cyber-cyan');
 
             } catch (error) {
-                console.warn('[NEO_OS] Both YouTube APIs failed. Using fallback data.', error);
-                statusEl.innerText = 'SYNC_BACKUP';
+                console.warn('[NEO_OS] Both YouTube APIs failed. Showing channel link.', error);
+                statusEl.textContent = 'SYNC_BACKUP';
                 statusEl.classList.replace('text-cyber-yellow', 'text-cyber-pink');
-                
-                const mockVideos = [
-                    { title: "【桌搭#1】萬元內的夢想桌搭改造", thumbnail: "https://placehold.co/1920x1080/0a0a12/00f3ff?text=YOUTUBE+16:9", link: "#", pubDate: "2024-05-12", isShorts: false },
-                    { title: "這款鍵盤的手感太神了！ #Shorts", thumbnail: "https://placehold.co/1080x1920/1a1a24/ff003c?text=SHORTS+9:16", link: "#", pubDate: "2024-05-08", isShorts: true },
-                    { title: "賽博龐克一日挑戰 #Shorts", thumbnail: "https://placehold.co/1080x1920/0a0a12/fcee0a?text=SHORTS+9:16", link: "#", pubDate: "2024-04-20", isShorts: true },
-                    { title: "年度愛用軟體大公開", thumbnail: "https://placehold.co/1920x1080/1a1a24/b026ff?text=YOUTUBE+16:9", link: "#", pubDate: "2024-03-15", isShorts: false }
-                ];
-                renderYouTubeVideos(mockVideos);
+                renderYouTubeFallback();
             }
         }
 
@@ -790,7 +877,9 @@
                 pageData.forEach(img => {
                     const imgDiv = document.createElement('div');
                     imgDiv.className = 'bg-cyber-black flex items-center justify-center p-4 relative group/brand overflow-hidden';
-                    imgDiv.innerHTML = `<img src="${img}" class="w-full h-full object-contain group-hover/brand:scale-110 transition duration-500">`;
+                    // 用檔名當替代文字 (例如 ROG、msi)；空白佔位格不給文字
+                    const brandName = img.startsWith('./images/') ? img.split('/').pop().replace(/\.\w+$/, '') : '';
+                    imgDiv.innerHTML = `<img src="${escapeHTML(img)}" alt="${escapeHTML(brandName)}" loading="lazy" decoding="async" class="w-full h-full object-contain group-hover/brand:scale-110 transition duration-500">`;
                     pageDiv.appendChild(imgDiv);
                 });
                 sliderInner.appendChild(pageDiv);
@@ -886,9 +975,19 @@
             });
         }
 
+        // 視窗大小改變時，只有「每頁張數」真的變了才重畫卡片
+        // （手機捲動時網址列伸縮也會觸發 resize，之前會造成卡片一直閃）
+        let lastItemsPerPage = getItemsPerPage();
+        let resizeTimer;
         window.addEventListener('resize', () => {
-            loadGridContent('current');
-            loadGridContent('past');
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                const perPage = getItemsPerPage();
+                if (perPage === lastItemsPerPage) return;
+                lastItemsPerPage = perPage;
+                loadGridContent('current');
+                loadGridContent('past');
+            }, 200);
         });
 
         document.addEventListener('DOMContentLoaded', () => {
