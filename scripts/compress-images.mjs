@@ -15,6 +15,9 @@ const MAX_SIZE = [
   { match: /.*/, size: 800 }, // 頭貼與其他圖片
 ];
 
+// 小於這個大小、且尺寸沒超過上限的圖片視為「已壓縮」，不再處理
+const SKIP_BELOW_BYTES = 150 * 1024;
+
 const EXT = new Set(['.png', '.jpg', '.jpeg', '.webp']);
 
 async function* walk(dir) {
@@ -35,6 +38,14 @@ for await (const file of walk(ROOT)) {
   const ext = path.extname(file).toLowerCase();
 
   try {
+    // 已經壓過的圖（尺寸在上限內、檔案也夠小）就跳過，避免每次推送都重壓、畫質一直變差
+    const meta = await sharp(input, { failOn: 'none' }).metadata();
+    if (Math.max(meta.width || 0, meta.height || 0) <= size && input.length <= SKIP_BELOW_BYTES) {
+      before += input.length;
+      after += input.length;
+      continue;
+    }
+
     let img = sharp(input, { failOn: 'none' })
       .rotate() // 依照 EXIF 轉正
       .resize(size, size, { fit: 'inside', withoutEnlargement: true });
