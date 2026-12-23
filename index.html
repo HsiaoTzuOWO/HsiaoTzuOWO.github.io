@@ -98,16 +98,43 @@
         .collab-grid {
             display: grid;
             grid-template-columns: repeat(1, minmax(0, 1fr));
-            grid-template-rows: repeat(4, 120px);
-            gap: 1rem;
+            --row: 100px; --gap: 0.75rem;
+            grid-auto-rows: var(--row);
+            gap: var(--gap);
             width: 100%;
-            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
         }
         
         @media (min-width: 1024px) {
             body:not(.force-mobile) .collab-grid {
+                --row: 120px; --gap: 1rem;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
+        }
+        /* 多頁時固定 4 列的高度，翻到最後一頁版面也不會跳動 */
+        .collab-grid.is-paged { min-height: calc(var(--row) * 4 + var(--gap) * 3); }
+
+        /* 合作產品：手機版 */
+        .coop-box { padding: 1.25rem 1rem; }
+        .coop-title { font-size: 0.9375rem; }
+        .coop-select { width: 8.5rem; }
+        .coop-past { padding: 1rem 0.75rem; }
+        .card-title { font-size: 1rem; line-height: 1.4; }
+        .card-title.has-desc { font-size: 0.9375rem; }
+        .card-type { display: none; }
+        .pager-top { display: none; }
+        .pager-bottom { display: flex; justify-content: center; gap: 1.25rem; margin-top: 1.25rem; }
+
+        /* 合作產品：電腦版 */
+        @media (min-width: 1024px) {
+            body:not(.force-mobile) .coop-box { padding: 1.75rem; }
+            body:not(.force-mobile) .coop-title { font-size: 1rem; }
+            body:not(.force-mobile) .coop-select { width: 11rem; }
+            body:not(.force-mobile) .coop-past { padding: 1rem; }
+            body:not(.force-mobile) .card-title { font-size: 1.25rem; }
+            body:not(.force-mobile) .card-title.has-desc { font-size: 1rem; }
+            body:not(.force-mobile) .card-type { display: block; }
+            body:not(.force-mobile) .pager-top { display: flex; }
+            body:not(.force-mobile) .pager-bottom { display: none; }
         }
 
         .layout-wrapper { display: flex; flex-direction: column; gap: 1.25rem; transition: max-width 0.5s ease; }
@@ -115,8 +142,8 @@
         
         .box-intro { order: 1; }
         .box-comms { order: 2; }
-        .box-current { order: 3; }
-        .box-youtube { order: 4; }
+        .box-youtube { order: 3; } /* 手機版：影片排在合作產品前面 */
+        .box-current { order: 4; }
         .box-alliance { order: 5; }
         .box-others { order: 6; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
 
@@ -295,42 +322,71 @@
                 </div>
 
                 <!-- 合作內容區塊 -->
-                <div class="cyber-box box-current hover-glow-yellow p-4 sm:p-5 lg:p-7 flex flex-col group relative min-h-min overflow-hidden">
+                <div class="cyber-box box-current hover-glow-yellow coop-box flex flex-col relative min-h-min overflow-hidden">
                     <div class="mb-2">
                         <div class="flex flex-wrap sm:flex-nowrap items-start sm:items-center justify-between border-b border-cyber-yellow/40 pb-3 mb-4 gap-3">
                             <div class="flex flex-wrap items-center gap-x-2 gap-y-1 flex-1 pr-2">
                                 <i class="fa-solid fa-bolt text-sm sm:text-lg text-cyber-yellow shrink-0"></i>
-                                <span class="text-cyber-yellow font-orbitron text-[11px] sm:text-base font-bold break-words">CO-OP & SPONSOR</span>
-                                <span class="font-mono text-[9px] sm:text-xs text-gray-300 font-normal shrink-0 w-full sm:w-auto mt-1 sm:mt-0">// 合作產品</span>
+                                <span class="coop-title text-cyber-yellow font-orbitron font-bold whitespace-nowrap">CO-OP & SPONSOR</span>
+                                <span class="font-mono text-xs text-gray-300 font-normal shrink-0">// 合作產品</span>
                             </div>
-                            <div class="flex gap-1.5 sm:gap-2 shrink-0 ml-auto self-start sm:self-auto">
-                                <button onclick="changePage('current', -1)" aria-label="上一頁" class="w-8 h-8 sm:w-9 sm:h-9 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors"><i class="fa-solid fa-chevron-left text-sm"></i></button>
-                                <button onclick="changePage('current', 1)" aria-label="下一頁" class="w-8 h-8 sm:w-9 sm:h-9 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors"><i class="fa-solid fa-chevron-right text-sm"></i></button>
+                            <div data-pager="current" class="pager-top items-center gap-2 shrink-0 ml-auto">
+                                <button type="button" onclick="changePage('current', -1)" aria-label="上一頁" class="w-9 h-9 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors disabled:opacity-30 disabled:pointer-events-none"><i class="fa-solid fa-chevron-left text-sm"></i></button>
+                                <span data-page class="min-w-[3.25rem] text-center text-sm text-gray-300 whitespace-nowrap"></span>
+                                <button type="button" onclick="changePage('current', 1)" aria-label="下一頁" class="w-9 h-9 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors disabled:opacity-30 disabled:pointer-events-none"><i class="fa-solid fa-chevron-right text-sm"></i></button>
                             </div>
                         </div>
                         
+                        <!-- 搜尋與分類 -->
+                        <div class="flex gap-2 mb-4">
+                            <div class="relative flex-1 min-w-0">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm pointer-events-none"></i>
+                                <input id="product-search" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" maxlength="60" aria-label="搜尋產品或品牌" placeholder="搜尋產品" class="w-full h-11 pl-9 pr-10 rounded-none bg-cyber-black border border-gray-700 text-white text-base placeholder:text-gray-500 focus:outline-none focus:border-cyber-yellow">
+                                <button type="button" id="product-search-clear" aria-label="清除搜尋" class="hidden absolute right-0 top-0 w-10 h-11 text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+                            </div>
+                            <div class="relative coop-select shrink-0">
+                                <select id="product-cats" aria-label="產品分類" style="color-scheme: dark" class="w-full h-11 pl-3 pr-8 rounded-none appearance-none bg-cyber-black border border-gray-700 text-white text-base cursor-pointer focus:outline-none focus:border-cyber-yellow"></select>
+                                <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 text-xs pointer-events-none"></i>
+                            </div>
+                        </div>
+
                         <div id="current-collab-content" class="collab-grid w-full"></div>
+                        <div data-pager="current" class="pager-bottom items-center">
+                                <button type="button" onclick="changePage('current', -1)" aria-label="上一頁" class="w-11 h-11 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors disabled:opacity-30 disabled:pointer-events-none"><i class="fa-solid fa-chevron-left text-sm"></i></button>
+                                <span data-page class="min-w-[3.25rem] text-center text-sm text-gray-300 whitespace-nowrap"></span>
+                                <button type="button" onclick="changePage('current', 1)" aria-label="下一頁" class="w-11 h-11 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors disabled:opacity-30 disabled:pointer-events-none"><i class="fa-solid fa-chevron-right text-sm"></i></button>
+                            </div>
+                        <div id="product-empty" class="hidden py-10 text-center text-sm text-gray-300">
+                            <p id="product-empty-text" aria-live="polite" class="mb-4"></p>
+                            <button type="button" id="product-reset" class="px-5 py-2.5 border border-cyber-yellow text-cyber-yellow font-bold hover:bg-cyber-yellow hover:text-black transition-colors">看全部產品</button>
+                        </div>
                     </div>
 
-                    <details class="group/details border border-cyber-gray/60 bg-cyber-dark/80 mt-5 open:bg-cyber-dark transition-all duration-300">
-                        <summary class="p-4 text-cyber-yellow font-orbitron text-sm flex justify-between items-center hover:bg-cyber-gray/40 transition cursor-pointer select-none">
+                    <details id="past-archives" class="group/details border border-cyber-gray/60 bg-cyber-dark/80 mt-5 open:bg-cyber-dark transition-all duration-300">
+                        <summary class="px-3 py-4 lg:px-4 text-cyber-yellow font-orbitron text-sm flex justify-between items-center hover:bg-cyber-gray/40 transition cursor-pointer select-none">
                             <div class="flex items-center gap-x-2 flex-1 pr-2">
                                 <i class="fa-solid fa-box-archive text-sm sm:text-lg shrink-0"></i> 
                                 <span class="font-bold tracking-wider text-[11px] sm:text-sm break-words">PAST_ARCHIVES</span>
-                                <span class="font-mono text-[9px] sm:text-xs text-gray-400 font-normal tracking-normal shrink-0 hidden sm:inline">// 過往紀錄</span>
+                                <span id="past-label" class="font-mono text-xs text-gray-400 font-normal tracking-normal shrink-0">// 過往紀錄</span>
                             </div>
                             <i class="fa-solid fa-chevron-down transition-transform duration-300 group-open/details:rotate-180 text-lg shrink-0 ml-2"></i>
                         </summary>
-                        <div class="p-4 border-t border-cyber-gray/60 cursor-default bg-cyber-black">
-                            <div class="flex flex-nowrap items-center justify-between border-b border-cyber-gray/50 pb-3 mb-4 gap-3">
-                                <div id="collab-tabs" class="flex gap-2 overflow-x-auto scrollbar-hide flex-1"></div>
-                                <div class="flex gap-1.5 sm:gap-2 shrink-0 ml-auto">
-                                    <button onclick="changePage('past', -1)" aria-label="上一頁" class="w-8 h-8 sm:w-9 sm:h-9 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors"><i class="fa-solid fa-chevron-left text-sm"></i></button>
-                                    <button onclick="changePage('past', 1)" aria-label="下一頁" class="w-8 h-8 sm:w-9 sm:h-9 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors"><i class="fa-solid fa-chevron-right text-sm"></i></button>
+                        <div class="coop-past border-t border-cyber-gray/60 cursor-default bg-cyber-black">
+                            <div class="flex flex-wrap items-center justify-between border-b border-cyber-gray/50 pb-3 mb-4 gap-3">
+                                <div id="collab-tabs" class="flex flex-wrap gap-2"></div>
+                                <div data-pager="past" class="pager-top items-center gap-2 shrink-0 ml-auto">
+                                    <button type="button" onclick="changePage('past', -1)" aria-label="上一頁" class="w-9 h-9 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors disabled:opacity-30 disabled:pointer-events-none"><i class="fa-solid fa-chevron-left text-sm"></i></button>
+                                    <span data-page class="min-w-[3.25rem] text-center text-sm text-gray-300 whitespace-nowrap"></span>
+                                    <button type="button" onclick="changePage('past', 1)" aria-label="下一頁" class="w-9 h-9 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors disabled:opacity-30 disabled:pointer-events-none"><i class="fa-solid fa-chevron-right text-sm"></i></button>
                                 </div>
                             </div>
                             
                             <div id="past-collab-content" class="collab-grid w-full"></div>
+                        <div data-pager="past" class="pager-bottom items-center">
+                                    <button type="button" onclick="changePage('past', -1)" aria-label="上一頁" class="w-11 h-11 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors disabled:opacity-30 disabled:pointer-events-none"><i class="fa-solid fa-chevron-left text-sm"></i></button>
+                                    <span data-page class="min-w-[3.25rem] text-center text-sm text-gray-300 whitespace-nowrap"></span>
+                                    <button type="button" onclick="changePage('past', 1)" aria-label="下一頁" class="w-11 h-11 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors disabled:opacity-30 disabled:pointer-events-none"><i class="fa-solid fa-chevron-right text-sm"></i></button>
+                                </div>
                         </div>
                     </details>
                     <div class="corner-br" style="background-color: #fcee0a;"></div>
@@ -382,9 +438,7 @@
             btnDesktop.classList.replace('text-cyber-cyan', 'text-gray-500');
             btnDesktop.classList.remove('bg-cyber-cyan/20');
             
-            pageState.current = 1; pageState.past = 1;
-            animateGridLoad('current', () => loadGridContent('current'));
-            animateGridLoad('past', () => loadGridContent('past'));
+            resetGrids();
         };
 
         btnDesktop.onclick = () => {
@@ -395,9 +449,7 @@
             btnMobile.classList.replace('text-cyber-cyan', 'text-gray-500');
             btnMobile.classList.remove('bg-cyber-cyan/20');
             
-            pageState.current = 1; pageState.past = 1;
-            animateGridLoad('current', () => loadGridContent('current'));
-            animateGridLoad('past', () => loadGridContent('past'));
+            resetGrids();
         };
 
         /* ================= 3. 優惠碼複製與郵件處理功能 ================= */
@@ -445,6 +497,7 @@
         }
 
         /* ================= 4. 合作卡片資料區 ================= */
+        // 每頁顯示幾個
         function getItemsPerPage() {
             return document.body.classList.contains('force-mobile') || window.innerWidth < 1024 ? 4 : 8;
         }
@@ -471,95 +524,108 @@
             return (collabData[year] || []).filter(item => item.name && item.name.trim() !== '');
         }
 
+        // 各區塊目前在第幾頁
         const pageState = { current: 1, past: 1 };
-        let currentPastYear = "2025";
+        // 搜尋與分類的狀態
+        const productFilter = { text: '', cat: '全部分類' };
+
+        // ★ 目前主打的年份。跨年時把 "2026" 改成 "2027"，2026 的產品就會整批出現在「過往紀錄」
+        //   改之前，"2027" 裡的產品不會顯示，可以先慢慢填好
+        const CURRENT_YEAR = "2026";
 
         const collabData = {
+            "2027": [
+                // ↓ 新增產品用的模板（欄位說明在 2026 最下面）
+                { type: "PRODUCT", name: "", cat: "", tags: "", desc: "", image: "https://placehold.co/400x400/1a1a24/ff003c?text=X", promoCode: null, link: "#" },
+            ],
             "2026": [
-                { type: "PRODUCT", name: "GravaStar V60 PRO / ULTRA", desc: "", image: "./images/Cooperation/V60.png", promoCode: null, link: "https://zoeao.com.tw/hnNvX" },
-                { type: "PRODUCT", name: "KINYO 護眼曲面螢幕掛燈", desc: "", image: "./images/Cooperation/PCED-4801.png", promoCode: null, link: "https://kinyolife.com/a2d28f" },
-                { type: "PRODUCT", name: "Dezctop Bifrost Elite", desc: "", image: "./images/Cooperation/Bifrost Elite.png", promoCode: null, link: "https://dzt.app/owo" },
-                { type: "LIST", name: "Dezctop改造清單", desc: "", image: "https://placehold.co/400x400/1a1a24/ff003c?text=LIST", promoCode: null, link: "https://hsiaotzuowo.notion.site/Dezctop-4309071f042680f384bac54c0ae357fe" },
-                { type: "PRODUCT", name: "CORSAIR NIGHTSWORD v2 ", desc: "", image: "./images/Cooperation/CORSAIR NIGHTSWORD v2.png", promoCode: null, link: "https://tw.shp.ee/dVtcGTQe" },
-                { type: "PRODUCT", name: "CORSAIR XENEON EDGE", desc: "", image: "./images/Cooperation/CORSAIR XENEON EDGE.png", promoCode: null, link: "https://s.shopee.tw/9pgDEUprMY" },
-                { type: "PRODUCT", name: "CORSAIR CLIPPER PRO MINI60", desc: "", image: "./images/Cooperation/CLIPPER PRO MINI60.png", promoCode: null, link: "https://tw.shp.ee/5ZxgC5Xd" },
-                { type: "PRODUCT", name: "CORSAIR VOXARA", desc: "", image: "./images/Cooperation/VOXARA.png", promoCode: null, link: "https://chicflott.com/FGtav" },
-                { type: "PRODUCT", name: "G304 X SUPERLIGHT", desc: "", image: "./images/Cooperation/g304x.png", promoCode: null, link: "https://store.logitech.tw/products/g304-x-superlight-purple" },
-                { type: "PRODUCT", name: "G316 X 98 8k", desc: "", image: "./images/Cooperation/G316X.png", promoCode: null, link: "https://qrco.de/bh2Nco" },
-                { type: "PRODUCT", name: "G Play Pro系列上市資訊", desc: "", image: "./images/Cooperation/X3.jpg", promoCode: null, link: "https://qrco.de/bh2NkN" },
-                { type: "PRODUCT", name: "Turtle Beach Stealth™ 700 GEN 3", desc: "", image: "./images/Cooperation/Stealth 700 GEN 3.png", promoCode: null, link: "https://s.shopee.tw/70KFkoz0f9" },
-                { type: "PRODUCT", name: "Lofree Hyzen", desc: "", image: "./images/Cooperation/Lofree Hyzen.png", promoCode: "HyzenOWO", link: "https://lofree.tw/BdPGn" },
-                { type: "PRODUCT", name: "ROG Strix OLED XG32UQWMS", desc: "", image: "./images/Cooperation/XG32UQWMS.png", promoCode: null, link: "https://tw.rog.gg/xg32uqwms" },
-                { type: "PRODUCT", name: "KOCA Joy Lite 1", desc: "", image: "./images/Cooperation/KOCA Joy Lite 1.png", promoCode: null, link: "https://koca-lab.com/products/koca-joy-lite-1" },
-                { type: "PRODUCT", name: "羅技耳機節", desc: "", image: "./images/Cooperation/羅技耳機節.png", promoCode: null, link: "https://qrco.de/bgvmde" },
-                { type: "PRODUCT", name: "XROUND AERO PRO 2 / AERO MAX", desc: "", image: "./images/Cooperation/Aero Pro 2-Max.png", promoCode: "OWO", link: "https://go.xround.co/pV8pw" },
-                { type: "PRODUCT", name: "引領者 DDR5記憶體", desc: "", image: "./images/Cooperation/EXPERT DDR5.png", promoCode: null, link: "https://reurl.cc/1lg5M8" },
-                { type: "PRODUCT", name: "G6 直驅式賽車方向盤", desc: "", image: "./images/Cooperation/TT G6.png", promoCode: null, link: "https://tw.thermaltake.com/g6-direct-drive-racing-wheel-with-pedals-bundle.html#myBeyond2" },
-                { type: "PRODUCT", name: "Razer Atlas Pro", desc: "", image: "./images/Cooperation/AtlasPro.png", promoCode: null, link: "https://reurl.cc/EYKZra" },
-                { type: "PRODUCT", name: "EGO MagPower6", desc: " ", image: "./images/Cooperation/MagPower6.png", promoCode: null, link: "https://speff.cc/97cxsm" },
-                { type: "PRODUCT", name: "CORSAIR VANGUARD AIR 99", desc: " ", image: "./images/Cooperation/vgair99.png", promoCode: null, link: "https://www.corsair.com/tw/zh/p/keyboards/ch-91ha01b-na/vanguard-air-99-wireless-optical-mechanical-gaming-keyboard-black-ch-91ha01b-na" },
-                { type: "GEAR", name: "海盜船 618 年中狂歡節", desc: "終身訂閱 8 折優惠", image: "https://placehold.co/400x400/1a1a24/ff003c?text=SOFTWARE", promoCode: null, link: "https://forms.gle/TNQ4ftUPGQaKK44P7" },
-                { type: "PRODUCT", name: "ROG GR70", desc: "", image: "./images/Cooperation/GR70.png", promoCode: null, link: "https://rog.asus.com/tw/desktops/mini-pc/rog-gr70" },
-                { type: "PRODUCT", name: "ROG Strix Morph 96", desc: "全台正式通路購買，就送千元鼠墊+ROG熱昇華鍵帽組", image: "./images/Cooperation/Morph96.png", promoCode: null, link: "https://tw.rog.gg/Morph96WL" },
-                { type: "PRODUCT", name: "eiP HyperKeys", desc: "", image: "./images/Cooperation/HyperKeys.png", promoCode: "HYPER", link: "https://eipstore.net/HsiaoTzuOWO" },
-                { type: "PRODUCT", name: "G512 X 75", desc: "", image: "./images/Cooperation/G512X75.png", promoCode: null, link: "https://www.logitechg.com/zh-tw/shop/p/g512-x-75-gaming-keyboard" },
-                { type: "PRODUCT", name: "G512 X 98", desc: "", image: "./images/Cooperation/G512X98.png", promoCode: null, link: "https://www.logitechg.com/zh-tw/shop/p/g512-x-98-gaming-keyboard" },
-                { type: "PRODUCT", name: "ROG Strix OLED XG27AQDMG Gen2", desc: "(XG27AQDMGR)", image: "./images/Cooperation/XG27AQDMGR.png", promoCode: null, link: "https://tw.rog.gg/xg27aqdmgr" },
-                { type: "SOFTWARE", name: "Skywork", desc: "", image: "https://placehold.co/400x400/1a1a24/ff003c?text=Skywork", promoCode: null, link: "https://skywork.ai/p/Vlwgxk" },
-                { type: "SOFTWARE", name: "Genspark", desc: "", image: "https://placehold.co/400x400/1a1a24/ff003c?text=Genspark", promoCode: null, link: "https://www.genspark.ai/?utm_source=ig&utm_campaign=hsiaotzuowo_" },
-                { type: "PRODUCT", name: "CW極上超薄磁吸行動電源", desc: "推薦碼可現折 200 元", image: "./images/Cooperation/CW.png", promoCode: "owo200", link: "https://pse.is/9998aq" },
-                { type: "SOFTWARE", name: "沉浸式翻譯", desc: "", image: "https://placehold.co/400x400/1a1a24/ff003c?text=Immersive Translate", promoCode: "owo09", link: "https://reurl.cc/ovQDNj" },
-                { type: "SOFTWARE", name: "Deevid AI", desc: "", image: "https://placehold.co/400x400/1a1a24/ff003c?text=Deevid AI", promoCode: null, link: "https://deevid.ai/?fpr=hsiaotzuowo" },
-                { type: "TEACH", name: "分解咒語", desc: "", image: "https://placehold.co/400x400/1a1a24/b026ff?text=TEACH", promoCode: null, link: "https://hsiaotzuowo.notion.site/2fe9071f042680748763ce68965c9709?source=copy_link" },
-                { type: "PRODUCT", name: "MSI MAG X870E TOMAHAWK MAX PZ", desc: "", image: "./images/Cooperation/MAG X870E TOMAHAWK MAX WIFI PZ.png", promoCode: null, link: "https://tw.msi.com/Motherboard/MAG-X870E-TOMAHAWK-MAX-WIFI-PZZ" },
-                { type: "SOFTWARE", name: "GitMind", desc: "AI Excel 轉心智圖與簡報", image: "https://placehold.co/400x400/1a1a24/ff003c?text=GitMind", promoCode: null, link: "https://gitmind.com/tw/ai-excel-summarizer" },
-                { type: "TEACH", name: "分析方式", desc: "", image: "https://placehold.co/400x400/1a1a24/b026ff?text=TEACH", promoCode: null, link: "https://hsiaotzuowo.notion.site/2ea9071f042680dc978fdf65d4ad1b8d?source=copy_link" },
-                { type: "PRODUCT", name: "ROG Falchion Ace 75 HE", desc: "磁軸電競鍵盤", image: "./images/Cooperation/ROG Falchion Ace 75 HE.png", promoCode: null, link: "https://tw.rog.gg/FalchionAce75HE" },
+                { type: "PRODUCT", name: "GravaStar V60 PRO / ULTRA", cat: "鍵盤", tags: "GravaStar Mercury 團購", desc: "", image: "./images/Cooperation/V60.png", promoCode: null, link: "https://zoeao.com.tw/hnNvX" },
+                { type: "PRODUCT", name: "KINYO 護眼曲面螢幕掛燈", cat: "桌搭", tags: "燈 檯燈", desc: "", image: "./images/Cooperation/PCED-4801.png", promoCode: null, link: "https://kinyolife.com/a2d28f" },
+                { type: "PRODUCT", name: "Dezctop Bifrost Elite", cat: "桌搭", tags: "電動升降桌 桌子 洞洞板", desc: "", image: "./images/Cooperation/Bifrost Elite.png", promoCode: null, link: "https://dzt.app/owo" },
+                { type: "LIST", name: "Dezctop改造清單", cat: "教學清單", tags: "桌子 桌搭", desc: "", image: "https://placehold.co/400x400/1a1a24/ff003c?text=LIST", promoCode: null, link: "https://hsiaotzuowo.notion.site/Dezctop-4309071f042680f384bac54c0ae357fe" },
+                { type: "PRODUCT", name: "CORSAIR NIGHTSWORD v2 ", cat: "滑鼠／鼠墊", desc: "", image: "./images/Cooperation/CORSAIR NIGHTSWORD v2.png", promoCode: null, link: "https://tw.shp.ee/dVtcGTQe" },
+                { type: "PRODUCT", name: "CORSAIR XENEON EDGE", cat: "螢幕", tags: "小螢幕 副螢幕 觸控", desc: "", image: "./images/Cooperation/CORSAIR XENEON EDGE.png", promoCode: null, link: "https://s.shopee.tw/9pgDEUprMY" },
+                { type: "PRODUCT", name: "CORSAIR CLIPPER PRO MINI60", cat: "鍵盤", tags: "磁軸 60%", desc: "", image: "./images/Cooperation/CLIPPER PRO MINI60.png", promoCode: null, link: "https://tw.shp.ee/5ZxgC5Xd" },
+                { type: "PRODUCT", name: "CORSAIR VOXARA", cat: "耳機／麥克風", tags: "麥克風", desc: "", image: "./images/Cooperation/VOXARA.png", promoCode: null, link: "https://chicflott.com/FGtav" },
+                { type: "PRODUCT", name: "G304 X SUPERLIGHT", cat: "滑鼠／鼠墊", tags: "羅技", desc: "", image: "./images/Cooperation/g304x.png", promoCode: null, link: "https://store.logitech.tw/products/g304-x-superlight-purple" },
+                { type: "PRODUCT", name: "G316 X 98 8k", cat: "鍵盤", tags: "羅技", desc: "", image: "./images/Cooperation/G316X.png", promoCode: null, link: "https://qrco.de/bh2Nco" },
+                { type: "PRODUCT", name: "G Play Pro系列上市資訊", cat: "滑鼠／鼠墊", tags: "羅技", desc: "", image: "./images/Cooperation/X3.jpg", promoCode: null, link: "https://qrco.de/bh2NkN" },
+                { type: "PRODUCT", name: "Turtle Beach Stealth™ 700 GEN 3", cat: "耳機／麥克風", tags: "耳機 烏龜海岸", desc: "", image: "./images/Cooperation/Stealth 700 GEN 3.png", promoCode: null, link: "https://s.shopee.tw/70KFkoz0f9" },
+                { type: "PRODUCT", name: "Lofree Hyzen", cat: "鍵盤", tags: "洛斐", desc: "", image: "./images/Cooperation/Lofree Hyzen.png", promoCode: "HyzenOWO", link: "https://lofree.tw/BdPGn" },
+                { type: "PRODUCT", name: "ROG Strix OLED XG32UQWMS", cat: "螢幕", tags: "顯示器", desc: "", image: "./images/Cooperation/XG32UQWMS.png", promoCode: null, link: "https://tw.rog.gg/xg32uqwms" },
+                { type: "PRODUCT", name: "KOCA Joy Lite 1", cat: "其他", tags: "投影機", desc: "", image: "./images/Cooperation/KOCA Joy Lite 1.png", promoCode: null, link: "https://koca-lab.com/products/koca-joy-lite-1" },
+                { type: "PRODUCT", name: "羅技耳機節", cat: "耳機／麥克風", tags: "耳機", desc: "", image: "./images/Cooperation/羅技耳機節.png", promoCode: null, link: "https://qrco.de/bgvmde" },
+                { type: "PRODUCT", name: "XROUND AERO PRO 2 / AERO MAX", cat: "耳機／麥克風", tags: "耳機 藍牙", desc: "", image: "./images/Cooperation/Aero Pro 2-Max.png", promoCode: "OWO", link: "https://go.xround.co/pV8pw" },
+                { type: "PRODUCT", name: "引領者 DDR5記憶體", cat: "電腦／零件", tags: "RAM", desc: "", image: "./images/Cooperation/EXPERT DDR5.png", promoCode: null, link: "https://reurl.cc/1lg5M8" },
+                { type: "PRODUCT", name: "G6 直驅式賽車方向盤", cat: "遊戲配件", tags: "曜越 模擬賽車", desc: "", image: "./images/Cooperation/TT G6.png", promoCode: null, link: "https://tw.thermaltake.com/g6-direct-drive-racing-wheel-with-pedals-bundle.html#myBeyond2" },
+                { type: "PRODUCT", name: "Razer Atlas Pro", cat: "滑鼠／鼠墊", tags: "鼠墊 玻璃", desc: "", image: "./images/Cooperation/AtlasPro.png", promoCode: null, link: "https://reurl.cc/EYKZra" },
+                { type: "PRODUCT", name: "EGO MagPower6", cat: "手機平板", tags: "行動電源 磁吸", desc: " ", image: "./images/Cooperation/MagPower6.png", promoCode: null, link: "https://speff.cc/97cxsm" },
+                { type: "PRODUCT", name: "CORSAIR VANGUARD AIR 99", cat: "鍵盤", desc: " ", image: "./images/Cooperation/vgair99.png", promoCode: null, link: "https://www.corsair.com/tw/zh/p/keyboards/ch-91ha01b-na/vanguard-air-99-wireless-optical-mechanical-gaming-keyboard-black-ch-91ha01b-na" },
+                { type: "GEAR", name: "海盜船 618 年中狂歡節", cat: "其他", tags: "活動 特價", desc: "終身訂閱 8 折優惠", image: "https://placehold.co/400x400/1a1a24/ff003c?text=SOFTWARE", promoCode: null, link: "https://forms.gle/TNQ4ftUPGQaKK44P7" },
+                { type: "PRODUCT", name: "ROG GR70", cat: "電腦／零件", tags: "迷你電腦 主機 mini pc", desc: "", image: "./images/Cooperation/GR70.png", promoCode: null, link: "https://rog.asus.com/tw/desktops/mini-pc/rog-gr70" },
+                { type: "PRODUCT", name: "ROG Strix Morph 96", cat: "鍵盤", desc: "全台正式通路購買，就送千元鼠墊+ROG熱昇華鍵帽組", image: "./images/Cooperation/Morph96.png", promoCode: null, link: "https://tw.rog.gg/Morph96WL" },
+                { type: "PRODUCT", name: "eiP HyperKeys", cat: "手機平板", tags: "iPad 鍵盤", desc: "", image: "./images/Cooperation/HyperKeys.png", promoCode: "HYPER", link: "https://eipstore.net/HsiaoTzuOWO" },
+                { type: "PRODUCT", name: "G512 X 75", cat: "鍵盤", tags: "羅技", desc: "", image: "./images/Cooperation/G512X75.png", promoCode: null, link: "https://www.logitechg.com/zh-tw/shop/p/g512-x-75-gaming-keyboard" },
+                { type: "PRODUCT", name: "G512 X 98", cat: "鍵盤", tags: "羅技", desc: "", image: "./images/Cooperation/G512X98.png", promoCode: null, link: "https://www.logitechg.com/zh-tw/shop/p/g512-x-98-gaming-keyboard" },
+                { type: "PRODUCT", name: "ROG Strix OLED XG27AQDMG Gen2", cat: "螢幕", tags: "顯示器", desc: "(XG27AQDMGR)", image: "./images/Cooperation/XG27AQDMGR.png", promoCode: null, link: "https://tw.rog.gg/xg27aqdmgr" },
+                { type: "SOFTWARE", name: "Skywork", cat: "軟體", tags: "AI", desc: "", image: "https://placehold.co/400x400/1a1a24/ff003c?text=Skywork", promoCode: null, link: "https://skywork.ai/p/Vlwgxk" },
+                { type: "SOFTWARE", name: "Genspark", cat: "軟體", tags: "AI", desc: "", image: "https://placehold.co/400x400/1a1a24/ff003c?text=Genspark", promoCode: null, link: "https://www.genspark.ai/?utm_source=ig&utm_campaign=hsiaotzuowo_" },
+                { type: "PRODUCT", name: "CW極上超薄磁吸行動電源", cat: "手機平板", desc: "推薦碼可現折 200 元", image: "./images/Cooperation/CW.png", promoCode: "owo200", link: "https://pse.is/9998aq" },
+                { type: "SOFTWARE", name: "沉浸式翻譯", cat: "軟體", tags: "Immersive Translate", desc: "", image: "https://placehold.co/400x400/1a1a24/ff003c?text=Immersive Translate", promoCode: "owo09", link: "https://reurl.cc/ovQDNj" },
+                { type: "SOFTWARE", name: "Deevid AI", cat: "軟體", tags: "影片", desc: "", image: "https://placehold.co/400x400/1a1a24/ff003c?text=Deevid AI", promoCode: null, link: "https://deevid.ai/?fpr=hsiaotzuowo" },
+                { type: "TEACH", name: "分解咒語", cat: "教學清單", tags: "AI 提示詞", desc: "", image: "https://placehold.co/400x400/1a1a24/b026ff?text=TEACH", promoCode: null, link: "https://hsiaotzuowo.notion.site/2fe9071f042680748763ce68965c9709?source=copy_link" },
+                { type: "PRODUCT", name: "MSI MAG X870E TOMAHAWK MAX PZ", cat: "電腦／零件", tags: "主機板", desc: "", image: "./images/Cooperation/MAG X870E TOMAHAWK MAX WIFI PZ.png", promoCode: null, link: "https://tw.msi.com/Motherboard/MAG-X870E-TOMAHAWK-MAX-WIFI-PZZ" },
+                { type: "SOFTWARE", name: "GitMind", cat: "軟體", desc: "AI Excel 轉心智圖與簡報", image: "https://placehold.co/400x400/1a1a24/ff003c?text=GitMind", promoCode: null, link: "https://gitmind.com/tw/ai-excel-summarizer" },
+                { type: "TEACH", name: "分析方式", cat: "教學清單", desc: "", image: "https://placehold.co/400x400/1a1a24/b026ff?text=TEACH", promoCode: null, link: "https://hsiaotzuowo.notion.site/2ea9071f042680dc978fdf65d4ad1b8d?source=copy_link" },
+                { type: "PRODUCT", name: "ROG Falchion Ace 75 HE", cat: "鍵盤", desc: "磁軸電競鍵盤", image: "./images/Cooperation/ROG Falchion Ace 75 HE.png", promoCode: null, link: "https://tw.rog.gg/FalchionAce75HE" },
                 // ↓ 新增產品用的模板：複製這一行貼到上面再填內容。名稱 (name) 空白的項目不會顯示在網頁上
-                { type: "PRODUCT", name: "", desc: "", image: "https://placehold.co/400x400/1a1a24/ff003c?text=X", promoCode: null, link: "#" },
+                //   cat  = 分類按鈕，填其中一個：鍵盤、滑鼠／鼠墊、螢幕、耳機／麥克風、桌搭、電腦／零件、遊戲配件、手機平板、軟體、教學清單（留空會歸到「其他」）
+                //   tags = 額外的搜尋關鍵字，用空白隔開，例如 "羅技 無線"（可以留空）
+                { type: "PRODUCT", name: "", cat: "", tags: "", desc: "", image: "https://placehold.co/400x400/1a1a24/ff003c?text=X", promoCode: null, link: "#" },
             ],
             "2025": [
-                { type: "PRODUCT", name: "Clustrs 客製化玻璃墊", image: "https://placehold.co/400x400/1a1a24/b026ff?text=Clustrs", desc: "", promoCode: null, link: "https://theclustrs.com/OWO" },
-                { type: "TEACH", name: "Clustrs 客製化教學", image: "https://placehold.co/400x400/1a1a24/b026ff?text=TEACH", desc: " ", promoCode: null, link: "https://www.notion.so/hsiaotzuowo/Clustrs-2dc9071f042680ed881bfe15b64b2a18?v=2909071f0426806bbdf7000cea4920d2" },
-                { type: "SOFTWARE", name: "DeskIn", image: "https://placehold.co/400x400/1a1a24/ff003c?text=DeskIn", desc: "使用折扣碼，首月 5 折解鎖遊戲版！年付享 8 折！", promoCode: "HSIAO", link: "https://deskin.io/zh/pricing/deskin-personal" },
-                { type: "SOFTWARE", name: "Proactor AI", image: "https://placehold.co/400x400/1a1a24/ff003c?text=AI", desc: " ", promoCode: null, link: "https://proactor.ai/" },
-                { type: "SOFTWARE", name: "‎Kuli Kuli", image: "https://placehold.co/400x400/1a1a24/ff003c?text=Kuli Kuli", desc: "App Store", promoCode: null, link: "https://apps.apple.com/tw/app/kuli-kuli-ai%E8%8F%9C%E5%96%AE%E8%97%A5%E5%A6%9D%E7%BF%BB%E8%AD%AF%E5%B0%88%E5%AE%B6/id6458146511" },
-                { type: "SOFTWARE", name: "‎Kuli Kuli", image: "https://placehold.co/400x400/1a1a24/ff003c?text=Kuli Kuli", desc: "Google Play", promoCode: null, link: "https://play.google.com/store/apps/details?id=io.iftech.bistrobridge&hl=zh_TW" },
-                { type: "PRODUCT", name: "Hollyland Lyra", image: "./images/Past collaborations/2025/HollylandLyra.png", desc: " ", promoCode: null, link: "https://www.hollyland.com/product/lyra" },
-                { type: "PRODUCT", name: "GravaStar Mercury V75", image: "./images/Past collaborations/2025/MercuryV75.png", desc: "優惠碼即享300元折扣", promoCode: "OWO300", link: "https://zoeao.com.tw/bYmYX" },
-                { type: "PRODUCT", name: "Bteam Mobiblades", image: "./images/Past collaborations/2025/BteamMobiblades.png", desc: "莫比手機遊戲手把", promoCode: null, link: "https://bteam.tw/Mobix小子" },
-                { type: "PRODUCT", name: "Bteam Specter", image: "./images/Past collaborations/2025/BteamSpecter.png", desc: "沛影遊戲手把", promoCode: null, link: "https://bteam.tw/SPRx小子" },
-                { type: "PRODUCT", name: "MSI MEG Ai1600T PCIE5", image: "./images/Past collaborations/2025/MEG Ai1600T PCIE5.png", desc: " ", promoCode: null, link: "https://tw.msi.com/Power-Supply/MEG-Ai1600T-PCIE5" },
-                { type: "PRODUCT", name: "MSI MAG CORELIQUID A15", image: "./images/Past collaborations/2025/MAG CORELIQUID A15 360.png", desc: " ", promoCode: null, link: "https://tw.msi.com/Liquid-Cooling/MAG-CORELIQUID-A15-360" },
-                { type: "PRODUCT", name: "MSI MPG VELOX 300R AIRFLOW PZ", image: "./images/Past collaborations/2025/MPG VELOX 300R AIRFLOW PZ.png", desc: " ", promoCode: null, link: "https://tw.msi.com/PC-Case/MPG-VELOX-300R-AIRFLOW-PZ" },
-                { type: "SOFTWARE", name: "AirDroid Cast", image: "https://placehold.co/400x400/1a1a24/ff003c?text=AirDroid", desc: "85折折扣碼", promoCode: "TWKOLCAST", link: "https://www.airdroid.com/zh-tw/download/airdroid-cast/?utm_source=TikTok_HsiaoTzuOWO&utm_medium=Influencer&utm_campaign=RN&utm_term=Cast2503,download" }
+                { type: "PRODUCT", name: "Clustrs 客製化玻璃墊", cat: "滑鼠／鼠墊", tags: "鼠墊", image: "https://placehold.co/400x400/1a1a24/b026ff?text=Clustrs", desc: "", promoCode: null, link: "https://theclustrs.com/OWO" },
+                { type: "TEACH", name: "Clustrs 客製化教學", cat: "教學清單", tags: "鼠墊", image: "https://placehold.co/400x400/1a1a24/b026ff?text=TEACH", desc: " ", promoCode: null, link: "https://www.notion.so/hsiaotzuowo/Clustrs-2dc9071f042680ed881bfe15b64b2a18?v=2909071f0426806bbdf7000cea4920d2" },
+                { type: "SOFTWARE", name: "DeskIn", cat: "軟體", tags: "遠端", image: "https://placehold.co/400x400/1a1a24/ff003c?text=DeskIn", desc: "使用折扣碼，首月 5 折解鎖遊戲版！年付享 8 折！", promoCode: "HSIAO", link: "https://deskin.io/zh/pricing/deskin-personal" },
+                { type: "SOFTWARE", name: "Proactor AI", cat: "軟體", image: "https://placehold.co/400x400/1a1a24/ff003c?text=AI", desc: " ", promoCode: null, link: "https://proactor.ai/" },
+                { type: "SOFTWARE", name: "‎Kuli Kuli", cat: "軟體", tags: "菜單 翻譯", image: "https://placehold.co/400x400/1a1a24/ff003c?text=Kuli Kuli", desc: "App Store", promoCode: null, link: "https://apps.apple.com/tw/app/kuli-kuli-ai%E8%8F%9C%E5%96%AE%E8%97%A5%E5%A6%9D%E7%BF%BB%E8%AD%AF%E5%B0%88%E5%AE%B6/id6458146511" },
+                { type: "SOFTWARE", name: "‎Kuli Kuli", cat: "軟體", tags: "菜單 翻譯", image: "https://placehold.co/400x400/1a1a24/ff003c?text=Kuli Kuli", desc: "Google Play", promoCode: null, link: "https://play.google.com/store/apps/details?id=io.iftech.bistrobridge&hl=zh_TW" },
+                { type: "PRODUCT", name: "Hollyland Lyra", cat: "耳機／麥克風", tags: "麥克風", image: "./images/Past collaborations/2025/HollylandLyra.png", desc: " ", promoCode: null, link: "https://www.hollyland.com/product/lyra" },
+                { type: "PRODUCT", name: "GravaStar Mercury V75", cat: "鍵盤", tags: "磁軸", image: "./images/Past collaborations/2025/MercuryV75.png", desc: "優惠碼即享300元折扣", promoCode: "OWO300", link: "https://zoeao.com.tw/bYmYX" },
+                { type: "PRODUCT", name: "Bteam Mobiblades", cat: "遊戲配件", tags: "手把", image: "./images/Past collaborations/2025/BteamMobiblades.png", desc: "莫比手機遊戲手把", promoCode: null, link: "https://bteam.tw/Mobix小子" },
+                { type: "PRODUCT", name: "Bteam Specter", cat: "遊戲配件", tags: "手把", image: "./images/Past collaborations/2025/BteamSpecter.png", desc: "沛影遊戲手把", promoCode: null, link: "https://bteam.tw/SPRx小子" },
+                { type: "PRODUCT", name: "MSI MEG Ai1600T PCIE5", cat: "電腦／零件", tags: "電源供應器", image: "./images/Past collaborations/2025/MEG Ai1600T PCIE5.png", desc: " ", promoCode: null, link: "https://tw.msi.com/Power-Supply/MEG-Ai1600T-PCIE5" },
+                { type: "PRODUCT", name: "MSI MAG CORELIQUID A15", cat: "電腦／零件", tags: "水冷 散熱", image: "./images/Past collaborations/2025/MAG CORELIQUID A15 360.png", desc: " ", promoCode: null, link: "https://tw.msi.com/Liquid-Cooling/MAG-CORELIQUID-A15-360" },
+                { type: "PRODUCT", name: "MSI MPG VELOX 300R AIRFLOW PZ", cat: "電腦／零件", tags: "機殼", image: "./images/Past collaborations/2025/MPG VELOX 300R AIRFLOW PZ.png", desc: " ", promoCode: null, link: "https://tw.msi.com/PC-Case/MPG-VELOX-300R-AIRFLOW-PZ" },
+                { type: "SOFTWARE", name: "AirDroid Cast", cat: "軟體", tags: "投影 手機", image: "https://placehold.co/400x400/1a1a24/ff003c?text=AirDroid", desc: "85折折扣碼", promoCode: "TWKOLCAST", link: "https://www.airdroid.com/zh-tw/download/airdroid-cast/?utm_source=TikTok_HsiaoTzuOWO&utm_medium=Influencer&utm_campaign=RN&utm_term=Cast2503,download" }
             ],
             "2024": [
-                { type: "SOFTWARE", name: "AirDroid", image: "https://placehold.co/400x400/1a1a24/ff003c?text=AirDroid", desc: "跨裝置無線傳檔、遠端控制", promoCode: null, link: "https://www.airdroid.com/zh-tw/?sscid=11k9_enmnq&utm_source=ShareASale&utm_medium=Affiliate&utm_campaign=3369975" },
-                { type: "PRODUCT", name: "GravaStar Mercury K1", image: "./images/Past collaborations/2024/MercuryK1Pro.png", desc: " ", promoCode: null, link: "https://zoeao.com.tw/m31pE" },
-                { type: "PRODUCT", name: "Mistel MD750 Delight", image: "./images/Past collaborations/2024/MD750Delight.png", desc: " ", promoCode: null, link: "https://mistelkeyboard.com/products/afa0bbb1966c119f8b26b4f071618e31" },
-                { type: "PRODUCT", name: "POJUN PQ01", image: "./images/Past collaborations/2024/PQ01.png", desc: "", promoCode: null, link: "https://www.pojunshop.com/products/pq01-%E6%98%9F%E7%A9%BA%E6%A9%9F%E6%A2%B0%E5%BC%8F%E9%8D%B5%E7%9B%A4" },
-                { type: "PRODUCT", name: "Magtame磁吸充電線", image: "https://placehold.co/400x400/1a1a24/fcee0a?text=Magtame", desc: " ", promoCode: "KOLYT10", link: "https://magtame.com/?ref=HsiaoTzuOWO" },
-                { type: "SPONSOR", name: "聯頡電腦－高雄仁武店", image: "https://placehold.co/400x400/1a1a24/ff003c?text=Special offer", desc: "組電腦說出(HsiaoTzuOWO)就會送一張RGB鼠墊、優惠", promoCode: null, link: "#" }
+                { type: "SOFTWARE", name: "AirDroid", cat: "軟體", tags: "手機", image: "https://placehold.co/400x400/1a1a24/ff003c?text=AirDroid", desc: "跨裝置無線傳檔、遠端控制", promoCode: null, link: "https://www.airdroid.com/zh-tw/?sscid=11k9_enmnq&utm_source=ShareASale&utm_medium=Affiliate&utm_campaign=3369975" },
+                { type: "PRODUCT", name: "GravaStar Mercury K1", cat: "鍵盤", image: "./images/Past collaborations/2024/MercuryK1Pro.png", desc: " ", promoCode: null, link: "https://zoeao.com.tw/m31pE" },
+                { type: "PRODUCT", name: "Mistel MD750 Delight", cat: "鍵盤", tags: "分離式", image: "./images/Past collaborations/2024/MD750Delight.png", desc: " ", promoCode: null, link: "https://mistelkeyboard.com/products/afa0bbb1966c119f8b26b4f071618e31" },
+                { type: "PRODUCT", name: "POJUN PQ01", cat: "鍵盤", tags: "星空 機械式", image: "./images/Past collaborations/2024/PQ01.png", desc: "", promoCode: null, link: "https://www.pojunshop.com/products/pq01-%E6%98%9F%E7%A9%BA%E6%A9%9F%E6%A2%B0%E5%BC%8F%E9%8D%B5%E7%9B%A4" },
+                { type: "PRODUCT", name: "Magtame磁吸充電線", cat: "手機平板", image: "https://placehold.co/400x400/1a1a24/fcee0a?text=Magtame", desc: " ", promoCode: "KOLYT10", link: "https://magtame.com/?ref=HsiaoTzuOWO" },
+                { type: "SPONSOR", name: "聯頡電腦－高雄仁武店", cat: "電腦／零件", tags: "組電腦", image: "https://placehold.co/400x400/1a1a24/ff003c?text=Special offer", desc: "組電腦說出(HsiaoTzuOWO)就會送一張RGB鼠墊、優惠", promoCode: null, link: "#" }
             ],
         };
+
+        // 第一個是主打年份，後面是過往紀錄（比主打年份早、而且有產品的年份）
+        const YEARS = [CURRENT_YEAR, ...Object.keys(collabData).filter(y => y < CURRENT_YEAR && getItems(y).length > 0).sort((a, b) => b - a)];
+        let currentPastYear = YEARS[1];
 
         function renderCollabTabs() {
             const tabs = document.getElementById('collab-tabs');
             tabs.innerHTML = '';
-            const years = Object.keys(collabData).filter(y => y !== "2026").sort((a,b) => b-a);
-            
-            years.forEach(year => {
+            YEARS.slice(1).forEach(year => {
                 const btn = document.createElement('button');
                 btn.className = `px-3 py-1 text-sm font-orbitron border-2 transition-colors font-bold shrink-0 ${year === currentPastYear ? 'bg-cyber-yellow text-cyber-black border-cyber-yellow' : 'bg-transparent text-gray-400 border-cyber-gray hover:text-cyber-yellow hover:border-cyber-yellow'}`;
-                btn.innerText = year;
-                btn.onclick = (e) => { 
-                    e.preventDefault(); 
+                btn.innerText = isFiltering() ? `${year} (${getEntries('past', year).length})` : year;
+                btn.onclick = (e) => {
+                    e.preventDefault();
                     if (currentPastYear === year) return;
-                    currentPastYear = year; 
-                    pageState.past = 1; 
-                    renderCollabTabs(); 
-                    animateGridLoad('past', () => loadGridContent('past')); 
+                    currentPastYear = year;
+                    renderCollabTabs();
+                    loadGridContent('past');
                 };
                 tabs.appendChild(btn);
             });
@@ -578,7 +644,7 @@
 
             const isDescEmpty = !item.desc || item.desc.trim() === "";
             // title 移除 mb 節省高度
-            const titleClass = isDescEmpty ? "text-white font-black text-lg sm:text-xl tracking-wide line-clamp-2 group-hover:text-cyber-cyan transition-colors" : "text-white font-bold text-sm sm:text-base truncate group-hover:text-cyber-cyan mb-0 transition-colors";
+            const titleClass = isDescEmpty ? "card-title text-white font-black tracking-wide line-clamp-2 group-hover:text-cyber-cyan transition-colors" : "card-title has-desc text-white font-bold truncate group-hover:text-cyber-cyan mb-0 transition-colors";
             // desc 變小、行高變窄、移除 mb-1 變成 mb-0，徹底讓出空間
             const descHTML = isDescEmpty ? "" : `<p class="text-[10px] sm:text-[11px] text-gray-300 line-clamp-2 leading-tight flex-shrink-0 mb-0 font-medium">${escapeHTML(item.desc)}</p>`;
 
@@ -592,15 +658,15 @@
                 card.target = '_blank';
                 card.rel = 'noopener noreferrer';
             }
-            card.className = "flex flex-row bg-cyber-gray/40 border border-cyber-gray/80 hover:border-cyber-cyan transition h-[120px] group overflow-hidden w-full";
+            card.className = "flex flex-row bg-cyber-gray/40 border border-cyber-gray/80 hover:border-cyber-cyan transition h-full group overflow-hidden w-full";
 
             // GA4 點擊追蹤（用 addEventListener，不再把產品名稱塞進 onclick 字串）
             card.addEventListener('click', () => trackProductClick(item.name, item.type));
 
             card.innerHTML = `
-                <div class="w-[100px] sm:w-[120px] flex-shrink-0 relative border-r border-cyber-gray/80 bg-cyber-black overflow-hidden">
+                <div class="h-full aspect-square flex-shrink-0 relative border-r border-cyber-gray/80 bg-cyber-black overflow-hidden">
                     <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" loading="lazy" decoding="async" ${fallbackImg} class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition duration-500">
-                    <div class="absolute top-0 left-0 bg-cyber-dark/95 px-1.5 py-0.5 text-[9px] text-cyber-cyan border-b border-r border-cyber-cyan/60 font-orbitron font-bold tracking-wider">${escapeHTML(item.type)}</div>
+                    <div class="card-type absolute top-0 left-0 bg-cyber-dark/95 px-1.5 py-0.5 text-[9px] text-cyber-cyan border-b border-r border-cyber-cyan/60 font-orbitron font-bold tracking-wider">${escapeHTML(item.type)}</div>
                 </div>
                 <!-- 縮小了上下 padding (py-2.5 -> py-2) 爭取空間 -->
                 <div class="py-2 px-2.5 sm:px-3 flex flex-col flex-1 min-w-0">
@@ -635,67 +701,140 @@
             }
         }
 
-        function createEmptySlotCard() {
-            const card = document.createElement('div');
-            card.className = "h-[120px] w-full opacity-0 pointer-events-none"; 
-            return card;
-        }
+        /* ----- 搜尋與分類 ----- */
+        const CAT_ALL = '全部分類', CAT_CODE = '有優惠碼', CAT_OTHER = '其他';
+        const CAT_ORDER = ['鍵盤', '滑鼠／鼠墊', '螢幕', '耳機／麥克風', '桌搭', '電腦／零件', '遊戲配件', '手機平板', '軟體', '教學清單'];
 
-        function animateGridLoad(section, updateLogic) {
-            const container = document.getElementById(`${section}-collab-content`);
-            container.style.opacity = '0';
-            container.style.transform = 'translateY(8px)';
-            
-            setTimeout(() => {
-                updateLogic();
-                container.style.opacity = '1';
-                container.style.transform = 'translateY(0)';
-            }, 450);
-        }
+        // 同一個品牌的不同叫法，搜尋任一個都找得到
+        const BRAND_ALIASES = [
+            ['corsair', '海盜船'], ['logitech', '羅技'], ['rog', 'asus', '華碩'], ['msi', '微星'],
+            ['razer', '雷蛇'], ['thermaltake', '曜越'], ['gravastar', '重力星球']
+        ];
 
-        function loadGridContent(section) {
-            const isCurrent = section === 'current';
-            const year = isCurrent ? "2026" : currentPastYear;
-            const items = getItems(year);
-            
-            const container = document.getElementById(`${section}-collab-content`);
-            container.innerHTML = '';
-            
-            const limit = getItemsPerPage();
-            const totalPages = Math.ceil(items.length / limit) || 1;
-            
-            if (pageState[section] > totalPages) pageState[section] = 1;
+        const normalize = (text) => String(text ?? '').normalize('NFKC').toLowerCase();
+        const itemCat = (item) => (item.cat || '').trim() || CAT_OTHER;
 
-            const start = (pageState[section] - 1) * limit;
-            const pageItems = items.slice(start, start + limit);
-            
-            for (let i = 0; i < limit; i++) {
-                if (pageItems[i]) {
-                    container.appendChild(createCollabCard(pageItems[i]));
-                } else {
-                    container.appendChild(createEmptySlotCard());
-                }
-            }
-        }
-
-        function changePage(section, delta, isAuto = false) {
-            animateGridLoad(section, () => {
-                const year = section === 'current' ? '2026' : currentPastYear;
-                const limit = getItemsPerPage();
-                const maxPage = Math.ceil(getItems(year).length / limit) || 1;
-                
-                pageState[section] += delta;
-                
-                if (isAuto) {
-                    if (pageState[section] > maxPage) pageState[section] = 1;
-                    if (pageState[section] < 1) pageState[section] = maxPage;
-                } else {
-                    if (pageState[section] < 1) pageState[section] = 1;
-                    if (pageState[section] > maxPage) pageState[section] = maxPage;
-                }
-                
-                loadGridContent(section);
+        // 全部年份的產品，附上整理好的搜尋文字
+        const productIndex = YEARS.flatMap(year => getItems(year).map(item => {
+            const own = normalize([item.name, item.tags].join(' ')); // 直接符合這裡的，搜尋結果排前面
+            let text = normalize([item.name, item.desc, itemCat(item), item.tags, item.type, item.promoCode, year].join(' '));
+            const words = text.split(/[^a-z0-9]+/);
+            BRAND_ALIASES.forEach(group => {
+                // 英文要整個單字相符，避免 "rog" 誤中其他字
+                if (group.some(n => /^[a-z]+$/.test(n) ? words.includes(n) : text.includes(n))) text += ' ' + group.join(' ');
             });
+            return { item, year, own, text, compact: text.replace(/\s+/g, '') };
+        }));
+
+        const isFiltering = () => productFilter.text.trim() !== '' || productFilter.cat !== CAT_ALL;
+        const inCategory = (item, cat) => cat === CAT_ALL || (cat === CAT_CODE ? !!item.promoCode : itemCat(item) === cat);
+
+        // 今年與歷年分開列，搜尋和分類會同時套用到兩邊
+        function getEntries(section, year = section === 'past' ? currentPastYear : CURRENT_YEAR) {
+            const list = productIndex.filter(p => p.year === year && inCategory(p.item, productFilter.cat));
+            const terms = normalize(productFilter.text).split(/\s+/).filter(Boolean);
+            if (terms.length === 0) return list;
+            const direct = (p) => terms.every(t => p.own.includes(t));
+            return list
+                .filter(p => terms.every(t => p.text.includes(t)) || p.compact.includes(terms.join(''))) // "g304x" 也找得到 "G304 X"
+                .sort((a, b) => direct(b) - direct(a));
+        }
+
+        function renderCategories() {
+            const box = document.getElementById('product-cats');
+            const used = new Set(productIndex.map(p => itemCat(p.item)));
+            const custom = [...used].filter(c => !CAT_ORDER.includes(c) && c !== CAT_OTHER); // 自己新增的分類也會出現
+            const cats = [CAT_ALL, CAT_CODE, ...CAT_ORDER, ...custom, CAT_OTHER]
+                .filter(c => c === CAT_ALL || productIndex.some(p => inCategory(p.item, c)));
+            box.append(...cats.map(cat => new Option(cat, cat)));
+        }
+
+        function applyProductFilter() {
+            document.getElementById('product-search-clear').classList.toggle('hidden', productFilter.text === '');
+            document.getElementById('product-cats').value = productFilter.cat;
+
+            // 歷年：標出符合的數量；目前選的年份沒有符合時，切到有符合的那一年
+            const past = document.getElementById('past-archives');
+            const pastYears = YEARS.slice(1);
+            const pastTotal = pastYears.reduce((sum, y) => sum + getEntries('past', y).length, 0);
+            if (pastTotal > 0 && getEntries('past').length === 0) currentPastYear = pastYears.find(y => getEntries('past', y).length > 0);
+            document.getElementById('past-label').textContent = isFiltering() ? `// 過往紀錄 (${pastTotal})` : '// 過往紀錄';
+            past.classList.toggle('hidden', pastYears.length === 0);
+            renderCollabTabs();
+            resetGrids();
+
+            const none = getEntries('current').length === 0;
+            document.getElementById('product-empty').classList.toggle('hidden', !none);
+            document.getElementById('product-empty-text').textContent = none
+                ? (pastTotal > 0 ? `${CURRENT_YEAR} 年沒有符合的產品，過往紀錄有 ${pastTotal} 項` : '找不到符合的產品，換個關鍵字試試看')
+                : '';
+            if (none && pastTotal > 0) past.open = true; // 只有歷年才有時，直接展開
+        }
+
+        function initProductFinder() {
+            const input = document.getElementById('product-search');
+            const setText = (text) => { productFilter.text = text; applyProductFilter(); };
+            input.addEventListener('input', () => setText(input.value));
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.isComposing) input.blur(); // 收起手機鍵盤，看得到結果
+                if (e.key === 'Escape') { input.value = ''; setText(''); }
+            });
+            document.getElementById('product-cats').addEventListener('change', (e) => { productFilter.cat = e.target.value; applyProductFilter(); });
+            document.getElementById('product-search-clear').addEventListener('click', () => { input.value = ''; setText(''); input.focus(); });
+            document.getElementById('product-reset').addEventListener('click', () => { input.value = ''; productFilter.cat = CAT_ALL; setText(''); });
+            ['current', 'past'].forEach(initSwipe);
+            renderCategories();
+            applyProductFilter();
+        }
+
+        /* ----- 產品列表 ----- */
+        function renderPage(section) {
+            const entries = getEntries(section);
+            const perPage = getItemsPerPage();
+            const pages = Math.max(1, Math.ceil(entries.length / perPage));
+            const page = pageState[section] = Math.min(Math.max(pageState[section], 1), pages);
+
+            const grid = document.getElementById(`${section}-collab-content`);
+            grid.replaceChildren(...entries.slice((page - 1) * perPage, page * perPage).map(e => createCollabCard(e.item)));
+            grid.classList.toggle('is-paged', pages > 1);
+
+            document.querySelectorAll(`[data-pager="${section}"]`).forEach(pager => {
+                const [prev, next] = pager.querySelectorAll('button');
+                pager.classList.toggle('!hidden', pages === 1);
+                prev.disabled = page === 1;
+                next.disabled = page === pages;
+                pager.querySelector('[data-page]').textContent = `${page} / ${pages}`;
+            });
+        }
+
+        function changePage(section, delta) {
+            pageState[section] += delta;
+            renderPage(section);
+        }
+
+        // 回到第一頁
+        function loadGridContent(section) {
+            pageState[section] = 1;
+            renderPage(section);
+        }
+
+        function resetGrids() {
+            loadGridContent('current');
+            loadGridContent('past');
+        }
+
+        // 手機上可以直接左右滑動翻頁
+        function initSwipe(section) {
+            const grid = document.getElementById(`${section}-collab-content`);
+            let start = null;
+            grid.addEventListener('touchstart', (e) => { start = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+            grid.addEventListener('touchend', (e) => {
+                if (!start) return;
+                const dx = e.changedTouches[0].clientX - start.clientX;
+                const dy = e.changedTouches[0].clientY - start.clientY;
+                start = null;
+                if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 2) changePage(section, dx < 0 ? 1 : -1);
+            }, { passive: true });
         }
 
         /* ================= 5. YouTube API (雙引擎穩定版) ================= */
@@ -902,7 +1041,6 @@
 
         /* ================= 7. 全區塊自動輪播與防干擾邏輯 ================= */
         function initGlobalAutoPlay() {
-            const INTERVAL_TIME = 8000; 
             const YT_INTERVAL_TIME = 5000; 
 
             const ytWrapper = document.getElementById('yt-carousel-wrapper');
@@ -923,33 +1061,6 @@
             ytWrapper.addEventListener('touchstart', stopYt, {passive: true});
             ytWrapper.addEventListener('touchend', startYt, {passive: true});
             startYt();
-
-            const currentBox = document.querySelector('.box-current');
-            let currentTimer;
-            const startCurrent = () => { clearInterval(currentTimer); currentTimer = setInterval(() => changePage('current', 1, true), INTERVAL_TIME); };
-            const stopCurrent = () => clearInterval(currentTimer);
-            currentBox.addEventListener('mouseenter', stopCurrent);
-            currentBox.addEventListener('mouseleave', startCurrent);
-            currentBox.addEventListener('touchstart', stopCurrent, {passive: true});
-            currentBox.addEventListener('touchend', startCurrent, {passive: true});
-            currentBox.addEventListener('touchcancel', startCurrent, {passive: true});
-            startCurrent();
-
-            const pastBox = document.getElementById('past-collab-content').closest('details');
-            let pastTimer;
-            const startPast = () => { 
-                clearInterval(pastTimer); 
-                pastTimer = setInterval(() => {
-                    if(pastBox.open) changePage('past', 1, true);
-                }, INTERVAL_TIME); 
-            };
-            const stopPast = () => clearInterval(pastTimer);
-            pastBox.addEventListener('mouseenter', stopPast);
-            pastBox.addEventListener('mouseleave', startPast);
-            pastBox.addEventListener('touchstart', stopPast, {passive: true});
-            pastBox.addEventListener('touchend', startPast, {passive: true});
-            pastBox.addEventListener('touchcancel', startPast, {passive: true});
-            startPast();
         }
 
         /* ================= 8. 系統安全機制 (防盜圖與防偷窺) ================= */
@@ -966,6 +1077,7 @@
             };
 
             document.addEventListener('contextmenu', event => {
+                if (event.target.closest('input')) return; // 搜尋框要能長按貼上
                 event.preventDefault();
                 showCyberWarning('SYSTEM SECURED: RIGHT-CLICK DISABLED');
             });
@@ -990,15 +1102,12 @@
                 const perPage = getItemsPerPage();
                 if (perPage === lastItemsPerPage) return;
                 lastItemsPerPage = perPage;
-                loadGridContent('current');
-                loadGridContent('past');
+                resetGrids();
             }, 200);
         });
 
         document.addEventListener('DOMContentLoaded', () => {
-            renderCollabTabs();
-            loadGridContent('current');
-            loadGridContent('past');
+            initProductFinder();
             fetchYouTubeFeed(); 
             initAllianceSlider();
             initGlobalAutoPlay();
