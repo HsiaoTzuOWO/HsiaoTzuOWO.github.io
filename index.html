@@ -11,7 +11,7 @@
 
     <!-- SEO 與社群分享預覽 (FB / IG / LINE / Discord) -->
     <meta name="description" content="HsiaoTzuOWO｜科技創作者，分享最新 3C、電競周邊與桌搭。合作產品、優惠碼與最新影片都在這裡。">
-    <meta name="theme-color" content="#050505">
+    <meta name="theme-color" content="#08080a">
     <link rel="canonical" href="https://hsiaotzuowo.github.io/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="HsiaoTzuOWO">
@@ -39,44 +39,10 @@
     <link rel="stylesheet" href="./css/tailwind.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@500;600;700&family=Orbitron:wght@700;900&family=Noto+Sans+TC:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
     <style>
-        body {
-            background-color: #050505;
-            color: #e0e0e0;
-            background-image: 
-                linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
-            background-size: 30px 30px;
-            overflow-x: hidden;
-        }
-
-        .scanlines {
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
-            background-size: 100% 4px; pointer-events: none; z-index: 40; opacity: 0.6;
-        }
-
-        .cyber-box {
-            position: relative;
-            background: rgba(10, 10, 18, 0.95);
-            border: 1px solid #2a2a35; 
-            transition: all 0.3s ease;
-            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
-        }
-        .cyber-box:hover { border-color: #00f3ff; box-shadow: 0 0 15px rgba(0, 243, 255, 0.2), inset 0 0 10px rgba(0, 243, 255, 0.05); }
-        .hover-glow-pink:hover { border-color: #ff003c; box-shadow: 0 0 15px rgba(255, 0, 60, 0.3); }
-        .hover-glow-yellow:hover { border-color: #fcee0a; box-shadow: 0 0 15px rgba(252, 238, 10, 0.3); }
-        .hover-glow-purple:hover { border-color: #b026ff; box-shadow: 0 0 15px rgba(176, 38, 255, 0.3); }
-        .hover-glow-cyan:hover { border-color: #00f3ff; box-shadow: 0 0 15px rgba(0, 243, 255, 0.3); }
-
-        .corner-br {
-            position: absolute; bottom: 0; right: 0; width: 15px; height: 15px; background-color: #00f3ff;
-            clip-path: polygon(100% 0, 100% 100%, 0 100%);
-        }
-        
         .scrollbar-hide::-webkit-scrollbar { display: none; }
         .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -114,285 +80,183 @@
         .collab-grid.is-paged { min-height: calc(var(--row) * 4 + var(--gap) * 3); }
 
         /* 合作產品：手機版 */
-        .coop-box { padding: 1.25rem 1rem; }
-        .coop-title { font-size: 0.9375rem; }
         .coop-select { width: 8.5rem; }
-        .coop-past { padding: 1rem 0.75rem; }
         .card-title { font-size: 1rem; line-height: 1.4; }
-        .card-title.has-desc { font-size: 0.9375rem; }
+        .card-title.has-desc { font-size: 1rem; line-height: 1.3; }
         .card-type { display: none; }
         .pager-top { display: none; }
         .pager-bottom { display: flex; justify-content: center; gap: 1.25rem; margin-top: 1.25rem; }
 
         /* 合作產品：電腦版 */
         @media (min-width: 1024px) {
-            body:not(.force-mobile) .coop-box { padding: 1.75rem; }
-            body:not(.force-mobile) .coop-title { font-size: 1rem; }
             body:not(.force-mobile) .coop-select { width: 11rem; }
-            body:not(.force-mobile) .coop-past { padding: 1rem; }
             body:not(.force-mobile) .card-title { font-size: 1.25rem; }
-            body:not(.force-mobile) .card-title.has-desc { font-size: 1rem; }
+            body:not(.force-mobile) .card-title.has-desc { font-size: 1.25rem; }
+            body:not(.force-mobile) .card-title.has-code { font-size: 1.0625rem; } /* 說明＋優惠碼都有的，空間比較小 */
             body:not(.force-mobile) .card-type { display: block; }
             body:not(.force-mobile) .pager-top { display: flex; }
             body:not(.force-mobile) .pager-bottom { display: none; }
         }
-
-        .layout-wrapper { display: flex; flex-direction: column; gap: 1.25rem; transition: max-width 0.5s ease; }
-        .layout-aside, .layout-main { display: contents; }
-        
-        .box-intro { order: 1; }
-        .box-comms { order: 2; }
-        .box-youtube { order: 3; } /* 手機版：影片排在合作產品前面 */
-        .box-current { order: 4; }
-        .box-alliance { order: 5; }
-        .box-others { order: 6; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
-
-        .intro-avatar { width: 140px; height: 140px; margin: 0 auto 1rem auto; }
-        .intro-text { text-align: center; }
-
-        @media (min-width: 1024px) {
-            body:not(.force-mobile) .layout-wrapper { flex-direction: row; align-items: flex-start; gap: 2rem; }
-            body:not(.force-mobile) .layout-aside { display: flex; flex-direction: column; width: 33.3333%; gap: 1.5rem; }
-            body:not(.force-mobile) .layout-main { display: grid; grid-template-columns: repeat(4, 1fr); width: 66.6667%; gap: 1.25rem; grid-auto-rows: min-content; }
-            
-            body:not(.force-mobile) .box-intro, body:not(.force-mobile) .box-alliance { order: 0; }
-            body:not(.force-mobile) .box-youtube { grid-column: span 4; order: 1; }
-            body:not(.force-mobile) .box-comms { grid-column: span 2; order: 2; }
-            body:not(.force-mobile) .box-others { grid-column: span 2; order: 3; display: flex; gap: 1.25rem; }
-            body:not(.force-mobile) .box-others > div { flex: 1; }
-            body:not(.force-mobile) .box-current { grid-column: span 4; order: 4; }
-
-            body:not(.force-mobile) .intro-avatar { width: 100%; height: auto; aspect-ratio: 1/1; margin: 0 0 1.5rem 0; }
-            body:not(.force-mobile) .intro-text { text-align: left; }
-        }
     </style>
+    <!-- 網站外觀，要放在上面的樣式之後 -->
+    <link rel="stylesheet" href="./css/cyber.css">
 </head>
-<body class="font-mono text-gray-200 min-h-screen flex flex-col relative overflow-y-auto overflow-x-hidden">
+<body class="font-mono min-h-screen flex flex-col relative">
 
-    <div id="loading-screen" class="fixed inset-0 z-[1000] bg-cyber-black flex flex-col items-center justify-center transition-all duration-[800ms] ease-in-out">
-        <div class="absolute inset-0 perspective-[1000px] overflow-hidden opacity-80">
-            <div class="absolute bottom-[-30%] left-[-50%] w-[200%] h-[150%] animate-grid-move"
-                 style="background-image: linear-gradient(rgba(0,243,255,0.4) 2px, transparent 2px), linear-gradient(90deg, rgba(0,243,255,0.4) 2px, transparent 2px); background-size: 60px 60px; transform: rotateX(75deg); mask-image: linear-gradient(to top, rgba(0,0,0,1) 30%, transparent 100%); -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 30%, transparent 100%);">
-            </div>
-        </div>
-        <div class="relative z-10 flex flex-col items-center">
-            <div class="text-cyber-cyan font-orbitron text-5xl font-bold tracking-[0.3em] mb-6 animate-pulse">OWO_OS</div>
-            <div class="w-72 h-[3px] bg-cyber-gray overflow-hidden">
-                <div id="loading-bar" class="h-full bg-cyber-cyan w-0 transition-all duration-[1100ms] ease-out shadow-[0_0_15px_#00f3ff]"></div>
-            </div>
-            <div class="mt-4 text-xs font-mono text-cyber-cyan/90 tracking-widest">CONNECTING TO NETWORK...</div>
+    <div id="loading-screen" class="fixed inset-0 z-[1000]" aria-hidden="true">
+        <i class="wipe"></i><i class="wipe"></i>
+        <div class="ld">
+            <div class="ld-band"></div>
+            <ul class="ld-parts"><li>KEYCAP</li><li>SWITCH</li><li>PLATE</li><li>PCB</li><li>CASE</li></ul>
+            <div class="ld-word"><span data-t="O">O</span><span data-t="W">W</span><span data-t="O">O</span></div>
+            <div class="ld-foot"><b>虛實共融</b><span id="loading-num">000</span></div>
+            <div class="ld-band"></div>
         </div>
     </div>
 
-    <div class="scanlines"></div>
-
-    <div class="fixed bottom-6 left-6 z-50 hidden lg:flex bg-cyber-dark/95 border border-cyber-cyan/50 p-1 rounded backdrop-blur-sm shadow-lg shadow-cyber-cyan/10">
-        <button id="btn-desktop" aria-label="電腦版預覽" class="w-10 h-10 flex items-center justify-center text-cyber-cyan bg-cyber-cyan/20 transition-all" title="電腦版預覽">
-            <i class="fa-solid fa-desktop text-lg"></i>
-        </button>
-        <button id="btn-mobile" aria-label="手機版預覽" class="w-10 h-10 flex items-center justify-center text-gray-500 hover:text-cyber-cyan transition-all" title="手機版預覽">
-            <i class="fa-solid fa-mobile-screen text-lg"></i>
-        </button>
-    </div>
-
-    <header class="w-full p-4 sm:p-6 flex justify-between items-center border-b border-cyber-gray bg-cyber-dark/95 relative z-10 gap-2 overflow-hidden">
-        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-            <div class="w-3 h-3 sm:w-4 sm:h-4 bg-cyber-cyan animate-pulse-fast"></div>
-            <span class="font-orbitron font-bold text-cyber-cyan tracking-widest text-base sm:text-lg">SYS.CONNECT</span>
+    <header class="top">
+        <a href="#" class="top-mark">OWO_OS</a>
+        <div class="devices hidden lg:flex">
+            <button id="btn-desktop" aria-label="電腦版預覽" class="flex items-center justify-center text-cyber-accent bg-cyber-accent/20 transition-all" title="電腦版預覽">
+                <i class="fa-solid fa-desktop text-lg"></i>
+            </button>
+            <button id="btn-mobile" aria-label="手機版預覽" class="flex items-center justify-center text-gray-500 hover:text-cyber-accent transition-all" title="手機版預覽">
+                <i class="fa-solid fa-mobile-screen text-lg"></i>
+            </button>
         </div>
-        <div class="text-[10px] sm:text-sm text-gray-400 font-orbitron shrink-0 whitespace-nowrap">[ STATUS: <span class="text-cyber-yellow font-bold">ONLINE</span> ]</div>
+        <nav aria-label="快速前往">
+            <a href="#videos">影片</a>
+            <a href="#products">合作產品</a>
+            <a href="#partners">合作夥伴</a>
+        </nav>
+        <div class="status">[ STATUS: <b>ONLINE</b> ]</div>
     </header>
 
-    <div id="app-wrapper" class="w-full max-w-7xl mx-auto p-4 md:p-8 relative z-10 opacity-0 transition-opacity duration-700">
+    <div id="app-wrapper" class="w-full max-w-7xl mx-auto px-4 md:px-8 pt-6 relative z-10">
         <main class="layout-wrapper">
-            
-            <aside class="layout-aside">
-                <div class="cyber-box p-1 box-intro">
-                    <div class="relative overflow-hidden border-b border-cyber-cyan intro-avatar transition-all duration-300 group/avatar">
-                        <img src="./images/頭貼.jpg" alt="HsiaoTzuOWO 頭貼" class="w-full h-full object-cover filter contrast-125 saturate-50 group-hover/avatar:saturate-150 transition duration-500">
-                        <div class="absolute bottom-2 right-2 bg-cyber-cyan text-cyber-black text-[10px] font-bold px-2 py-0.5 font-orbitron hidden lg:block">IG 35K</div>
-                    </div>
-                    
-                    <div class="p-4 intro-text">
-                        <h1 class="font-orbitron font-black text-2xl lg:text-3xl text-white mb-1">HsiaoTzuOWO</h1>
-                        <h2 class="text-cyber-pink text-xs lg:text-sm tracking-[0.2em] mb-4 font-bold border-b border-cyber-gray pb-2 inline-block lg:block">
-                            > TECH CREATOR
-                        </h2>
-                        
-                        <p class="text-xs leading-relaxed text-gray-400 mb-6 max-w-xs mx-auto lg:max-w-none">
-                            遊走在真實與想像的邊界，虛實共融的創作者 (MTuber?<br>
-                            <br>
-                            在現實中，我熱愛最新的科技產品，喜歡鑽研它們如何改變我們的生活；在彼端，我則以另一個身份，探索著由光影與數據構成的世界，體驗著不同的人生。<br>
-                            <span class="text-cyber-yellow text-[10px] mt-2 block">// Evolve or Die.</span>
-                        </p>
 
-                        <div class="relative z-50">
-                            <button onclick="handleMailClick(event)" class="block w-full text-center bg-transparent border border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-black transition-all duration-300 font-orbitron font-bold py-2 uppercase tracking-wider relative group overflow-hidden cursor-pointer">
-                                <span class="relative z-10 flex flex-col items-center justify-center">
-                                    <span class="text-sm">CONTACT_ME</span>
-                                    <span class="text-[10px] opacity-80 font-mono tracking-normal mt-0.5"><i class="fa-solid fa-envelope mr-1"></i>HsiaoTzuOWO@gmail.com</span>
-                                </span>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="corner-br"></div>
+            <!-- 左欄 -->
+            <div class="col">
+            <!-- 個人介紹 -->
+            <section class="box box-intro">
+                <div class="face"><img src="./images/頭貼.jpg" alt="HsiaoTzuOWO 頭貼"><b>IG 45K</b></div>
+                <div>
+                    <h1 class="word" data-t="HsiaoTzuOWO">HsiaoTzuOWO</h1>
+                    <h2 class="role">TECH CREATOR</h2>
                 </div>
+                <p class="bio">遊走在真實與想像的邊界，虛實共融的<span class="whitespace-nowrap">創作者 (MTuber?</span><br>在現實中，我熱愛最新的科技產品，喜歡鑽研它們如何改變我們的生活；在彼端，我則以另一個身份，探索著由光影與數據構成的世界，體驗著不同的人生。<span class="evolve">// Evolve or Die.</span></p>
+                <button type="button" onclick="handleMailClick(event)" class="mail"><span>CONTACT_ME</span><small>HsiaoTzuOWO@gmail.com</small></button>
+            </section>
 
-                <div class="cyber-box box-alliance hover-glow-cyan p-4 flex flex-col group relative overflow-hidden aspect-square">
-                    <div class="text-cyber-cyan font-orbitron text-xs flex flex-nowrap items-center justify-between border-b border-cyber-cyan/30 pb-2 mb-3 z-10 relative gap-2">
-                        <span class="font-bold truncate">PARTNERS_NET</span>
-                        <span class="font-mono text-[10px] opacity-80 font-normal shrink-0">// 合作夥伴</span>
-                    </div>
-                    <div id="alliance-slider" class="flex-1 w-full overflow-hidden relative z-0 rounded border border-cyber-gray bg-cyber-black">
-                    </div>
-                    <div class="corner-br"></div>
+            <!-- 社群 -->
+            <section class="box box-comms">
+                <div class="comms-head"><h2>COMMS_LINK</h2><small>// 通訊連線</small></div>
+                <div class="links">
+                    <a href="https://www.facebook.com/HsiaoTzuOWO" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+                        <svg aria-hidden="true" viewBox="0 0 320 512"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>
+                    </a>
+                    <a href="https://www.youtube.com/@HsiaoTzuOWO" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
+                        <svg aria-hidden="true" viewBox="0 0 576 512"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/hsiaotzuowo_/" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+                        <svg aria-hidden="true" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
+                    </a>
+                    <a href="https://space.bilibili.com/119162458" aria-label="Bilibili" target="_blank" rel="noopener noreferrer">
+                        <svg aria-hidden="true" viewBox="0 0 512 512"><path d="M488.6 104.1C505.3 122.2 513 143.8 511.9 169.8V372.2C511.5 398.6 502.7 420.3 485.4 437.3C468.2 454.3 446.3 463.2 419.9 464H92.02C65.57 463.2 43.81 454.2 26.74 436.8C9.682 419.4 .7667 396.5 0 368.2V169.8C.7667 143.8 9.682 122.2 26.74 104.1C43.81 87.75 65.57 78.77 92.02 78H121.4L96.05 52.19C90.3 46.46 87.42 39.19 87.42 30.4C87.42 21.6 90.3 14.34 96.05 8.603C101.8 2.868 109.1 0 117.9 0C126.7 0 134 2.868 139.8 8.603L213.1 78H301.1L375.6 8.603C381.7 2.868 389.2 0 398 0C406.8 0 414.1 2.868 419.9 8.603C425.6 14.34 428.5 21.6 428.5 30.4C428.5 39.19 425.6 46.46 419.9 52.19L394.6 78L423.9 78C450.3 78.77 471.9 87.75 488.6 104.1H488.6zM449.8 173.8C449.4 164.2 446.1 156.4 439.1 150.3C433.9 144.2 425.1 140.9 416.4 140.5H96.05C86.46 140.9 78.6 144.2 72.47 150.3C66.33 156.4 63.07 164.2 62.69 173.8V368.2C62.69 377.4 65.95 385.2 72.47 391.7C78.99 398.2 86.85 401.5 96.05 401.5H416.4C425.6 401.5 433.4 398.2 439.7 391.7C446 385.2 449.4 377.4 449.8 368.2L449.8 173.8zM185.5 216.5C191.8 222.8 195.2 230.6 195.6 239.7V273C195.2 282.2 191.9 289.9 185.8 296.2C179.6 302.5 171.8 305.7 162.2 305.7C152.6 305.7 144.7 302.5 138.6 296.2C132.5 289.9 129.2 282.2 128.8 273V239.7C129.2 230.6 132.6 222.8 138.9 216.5C145.2 210.2 152.1 206.9 162.2 206.5C171.4 206.9 179.2 210.2 185.5 216.5H185.5zM377 216.5C383.3 222.8 386.7 230.6 387.1 239.7V273C386.7 282.2 383.4 289.9 377.3 296.2C371.2 302.5 363.3 305.7 353.7 305.7C344.1 305.7 336.3 302.5 330.1 296.2C323.1 289.9 320.7 282.2 320.4 273V239.7C320.7 230.6 324.1 222.8 330.4 216.5C336.7 210.2 344.5 206.9 353.7 206.5C362.9 206.9 370.7 210.2 377 216.5H377z"/></svg>
+                    </a>
+                    <a href="https://www.tiktok.com/@hsiaotzuowo" aria-label="TikTok" target="_blank" rel="noopener noreferrer">
+                        <svg aria-hidden="true" viewBox="0 0 448 512"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg>
+                    </a>
                 </div>
-            </aside>
+            </section>
 
-            <section class="layout-main">
-                
-                <div id="yt-carousel-wrapper" class="cyber-box box-youtube hover-glow-cyan p-4 sm:p-5 flex flex-col group overflow-hidden min-h-[300px]">
-                    <div class="flex flex-wrap sm:flex-nowrap items-start sm:items-center justify-between border-b border-cyber-cyan/40 pb-3 mb-4 gap-3">
-                        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 flex-1 pr-2">
-                            <svg class="w-4 h-4 sm:w-5 sm:h-5 fill-current text-red-500 shrink-0" viewBox="0 0 576 512"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg>
-                            <span class="text-cyber-cyan font-orbitron text-[11px] sm:text-sm font-bold tracking-widest break-words">LATEST_TRANSMISSIONS</span>
-                            <div class="flex items-center gap-2 w-full sm:w-auto mt-1 sm:mt-0">
-                                <span class="font-mono text-[9px] sm:text-[10px] text-gray-300 opacity-90 shrink-0">// 最新作品</span>
-                                <span id="yt-status" class="text-cyber-yellow text-[9px] sm:text-[10px] animate-pulse font-bold shrink-0">FETCHING...</span>
-                            </div>
-                        </div>
-                        <div class="flex gap-1.5 sm:gap-2 shrink-0 ml-auto self-start sm:self-auto">
-                            <button onclick="scrollCarousel(-1)" aria-label="上一部影片" class="w-8 h-8 sm:w-9 sm:h-9 bg-cyber-black border border-cyber-cyan text-cyber-cyan flex items-center justify-center hover:bg-cyber-cyan hover:text-black transition-colors"><i class="fa-solid fa-chevron-left text-sm"></i></button>
-                            <button onclick="scrollCarousel(1)" aria-label="下一部影片" class="w-8 h-8 sm:w-9 sm:h-9 bg-cyber-black border border-cyber-cyan text-cyber-cyan flex items-center justify-center hover:bg-cyber-cyan hover:text-black transition-colors"><i class="fa-solid fa-chevron-right text-sm"></i></button>
-                        </div>
+            <!-- 合作夥伴 -->
+            <section id="partners" class="box box-alliance">
+                <div class="comms-head"><h2>PARTNERS_NET</h2><small>// 合作夥伴</small></div>
+                <div id="alliance-slider"></div>
+            </section>
+
+            <!-- 其他工具 -->
+            <div class="tiles">
+                <div class="box tile tile-bgm"><i class="fa-solid fa-compact-disc"></i>BGM_UPLINK<small>環境音軌</small></div>
+                <!-- 我的桌搭：先預留位置，之後有內容再改成 <a> 連過去 -->
+                <div class="box tile tile-setup"><i class="fa-solid fa-computer"></i>MY_SETUP<small>桌搭準備中</small></div>
+            </div>
+            </div>
+
+            <!-- 右欄 -->
+            <div class="col">
+            <!-- 最新影片 -->
+            <section id="videos" class="box">
+                <div id="yt-carousel-wrapper">
+                    <div class="sec-head">
+                        <h2>LATEST_TRANSMISSIONS <small>最新影片</small></h2><i class="rule"></i>
+                        <div class="ctl"><button type="button" onclick="scrollCarousel(-1)" aria-label="上一部影片" class="sq"><i class="fa-solid fa-chevron-left"></i></button><button type="button" onclick="scrollCarousel(1)" aria-label="下一部影片" class="sq"><i class="fa-solid fa-chevron-right"></i></button></div>
                     </div>
-                    
-                    <div class="relative w-full flex-grow flex items-center mt-2">
-                        <div id="yt-carousel" class="flex w-full overflow-x-auto snap-x snap-mandatory scrollbar-hide scroll-smooth items-center gap-4 sm:gap-6 py-2 h-[180px] sm:h-[220px]">
-                        </div>
-                    </div>
-                    <div class="corner-br"></div>
+                    <div id="yt-carousel" class="flex w-full overflow-x-auto snap-x snap-mandatory scrollbar-hide scroll-smooth items-center gap-3 sm:gap-4"></div>
+                    <p id="yt-status" class="mt-2">FETCHING...</p>
                 </div>
+            </section>
 
-                <!-- 社群網絡 -->
-                <div class="cyber-box box-comms hover-glow-purple p-5 flex flex-col justify-center group h-36">
-                    <div class="text-cyber-purple font-orbitron text-sm flex flex-nowrap items-center justify-between border-b border-cyber-purple/40 pb-3 mb-4 gap-2">
-                        <span class="font-bold tracking-wider truncate">COMMS_LINK</span>
-                        <span class="font-mono text-[10px] opacity-80 text-gray-300 font-normal shrink-0">// 通訊連線</span>
-                    </div>
-                    <div class="flex flex-row gap-2 sm:gap-4 items-center justify-center h-full relative z-50">
-                        <a href="https://www.facebook.com/HsiaoTzuOWO" aria-label="Facebook" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-0 max-w-[3rem] sm:max-w-[3.5rem] aspect-square flex items-center justify-center rounded-full border-2 border-cyber-gray hover:border-cyber-purple hover:text-cyber-purple transition-all bg-cyber-dark hover:scale-110">
-                            <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-current" viewBox="0 0 320 512"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>
-                        </a>
-                        <a href="https://www.youtube.com/@HsiaoTzuOWO" aria-label="YouTube" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-0 max-w-[3rem] sm:max-w-[3.5rem] aspect-square flex items-center justify-center rounded-full border-2 border-cyber-gray hover:border-cyber-purple hover:text-cyber-purple transition-all bg-cyber-dark hover:scale-110">
-                            <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-current" viewBox="0 0 576 512"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg>
-                        </a>
-                        <a href="https://www.instagram.com/hsiaotzuowo_/" aria-label="Instagram" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-0 max-w-[3rem] sm:max-w-[3.5rem] aspect-square flex items-center justify-center rounded-full border-2 border-cyber-gray hover:border-cyber-purple hover:text-cyber-purple transition-all bg-cyber-dark hover:scale-110">
-                            <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-current" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
-                        </a>
-                        <a href="https://space.bilibili.com/119162458" aria-label="Bilibili" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-0 max-w-[3rem] sm:max-w-[3.5rem] aspect-square flex items-center justify-center rounded-full border-2 border-cyber-gray hover:border-cyber-purple hover:text-cyber-purple transition-all bg-cyber-dark hover:scale-110">
-                            <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-current" viewBox="0 0 512 512"><path d="M488.6 104.1C505.3 122.2 513 143.8 511.9 169.8V372.2C511.5 398.6 502.7 420.3 485.4 437.3C468.2 454.3 446.3 463.2 419.9 464H92.02C65.57 463.2 43.81 454.2 26.74 436.8C9.682 419.4 .7667 396.5 0 368.2V169.8C.7667 143.8 9.682 122.2 26.74 104.1C43.81 87.75 65.57 78.77 92.02 78H121.4L96.05 52.19C90.3 46.46 87.42 39.19 87.42 30.4C87.42 21.6 90.3 14.34 96.05 8.603C101.8 2.868 109.1 0 117.9 0C126.7 0 134 2.868 139.8 8.603L213.1 78H301.1L375.6 8.603C381.7 2.868 389.2 0 398 0C406.8 0 414.1 2.868 419.9 8.603C425.6 14.34 428.5 21.6 428.5 30.4C428.5 39.19 425.6 46.46 419.9 52.19L394.6 78L423.9 78C450.3 78.77 471.9 87.75 488.6 104.1H488.6zM449.8 173.8C449.4 164.2 446.1 156.4 439.1 150.3C433.9 144.2 425.1 140.9 416.4 140.5H96.05C86.46 140.9 78.6 144.2 72.47 150.3C66.33 156.4 63.07 164.2 62.69 173.8V368.2C62.69 377.4 65.95 385.2 72.47 391.7C78.99 398.2 86.85 401.5 96.05 401.5H416.4C425.6 401.5 433.4 398.2 439.7 391.7C446 385.2 449.4 377.4 449.8 368.2L449.8 173.8zM185.5 216.5C191.8 222.8 195.2 230.6 195.6 239.7V273C195.2 282.2 191.9 289.9 185.8 296.2C179.6 302.5 171.8 305.7 162.2 305.7C152.6 305.7 144.7 302.5 138.6 296.2C132.5 289.9 129.2 282.2 128.8 273V239.7C129.2 230.6 132.6 222.8 138.9 216.5C145.2 210.2 152.1 206.9 162.2 206.5C171.4 206.9 179.2 210.2 185.5 216.5H185.5zM377 216.5C383.3 222.8 386.7 230.6 387.1 239.7V273C386.7 282.2 383.4 289.9 377.3 296.2C371.2 302.5 363.3 305.7 353.7 305.7C344.1 305.7 336.3 302.5 330.1 296.2C323.1 289.9 320.7 282.2 320.4 273V239.7C320.7 230.6 324.1 222.8 330.4 216.5C336.7 210.2 344.5 206.9 353.7 206.5C362.9 206.9 370.7 210.2 377 216.5H377z"/></svg>
-                        </a>
-                        <a href="https://www.tiktok.com/@hsiaotzuowo" aria-label="TikTok" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-0 max-w-[3rem] sm:max-w-[3.5rem] aspect-square flex items-center justify-center rounded-full border-2 border-cyber-gray hover:border-cyber-purple hover:text-cyber-purple transition-all bg-cyber-dark hover:scale-110">
-                            <svg class="w-5 h-5 sm:w-6 sm:h-6 fill-current" viewBox="0 0 448 512"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg>
-                        </a>
-                    </div>
-                    <div class="corner-br" style="background-color: #b026ff;"></div>
-                </div>
-
-                <!-- 其他工具 -->
-                <div class="box-others">
-                    <div class="cyber-box hover-glow-pink p-5 flex flex-col items-center justify-center text-center group cursor-pointer h-36">
-                        <i class="fa-solid fa-compact-disc text-3xl text-cyber-pink mb-3 group-hover:animate-spin"></i>
-                        <span class="font-orbitron text-sm text-white font-bold tracking-wider">BGM_UPLINK</span>
-                        <span class="font-mono text-xs text-cyber-pink/80 mt-1">// 環境音軌</span>
-                        <div class="corner-br" style="background-color: #ff003c;"></div>
-                    </div>
-                    <div class="cyber-box hover-glow-cyan p-5 flex flex-col justify-between group cursor-pointer h-36">
-                        <div class="text-cyber-cyan font-orbitron text-sm flex flex-nowrap justify-between items-center gap-2">
-                            <span class="font-bold tracking-wider truncate">ARCHIVE</span> 
-                            <i class="fa-solid fa-folder-tree text-lg shrink-0"></i>
-                        </div>
-                        <span class="font-mono text-xs text-cyber-cyan/80 mt-1 truncate">// 系統日誌</span>
-                        <div class="text-sm text-white font-bold group-hover:pl-2 transition-all flex flex-col mt-2">
-                            <span>> Read Logs</span>
-                        </div>
-                        <div class="corner-br"></div>
-                    </div>
-                </div>
-
-                <!-- 合作內容區塊 -->
-                <div class="cyber-box box-current hover-glow-yellow coop-box flex flex-col relative min-h-min overflow-hidden">
-                    <div class="mb-2">
-                        <div class="flex flex-wrap sm:flex-nowrap items-start sm:items-center justify-between border-b border-cyber-yellow/40 pb-3 mb-4 gap-3">
-                            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 flex-1 pr-2">
-                                <i class="fa-solid fa-bolt text-sm sm:text-lg text-cyber-yellow shrink-0"></i>
-                                <span class="coop-title text-cyber-yellow font-orbitron font-bold whitespace-nowrap">CO-OP & SPONSOR</span>
-                                <span class="font-mono text-xs text-gray-300 font-normal shrink-0">// 合作產品</span>
-                            </div>
-                            <div data-pager="current" class="pager-top items-center gap-2 shrink-0 ml-auto">
-                                <button type="button" onclick="changePage('current', -1)" aria-label="上一頁" class="w-9 h-9 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors disabled:opacity-30 disabled:pointer-events-none"><i class="fa-solid fa-chevron-left text-sm"></i></button>
+            <!-- 合作產品 -->
+            <section id="products" class="box">
+                <div class="sec-head">
+                    <h2>CO-OP_SPONSOR <small>合作產品</small></h2><i class="rule"></i>
+                    <div data-pager="current" class="pager-top items-center gap-2 shrink-0 ml-auto">
+                                <button type="button" onclick="changePage('current', -1)" aria-label="上一頁" class="w-9 h-9 bg-cyber-black border border-cyber-accent text-cyber-accent flex items-center justify-center hover:bg-cyber-accent hover:text-black transition-colors disabled:opacity-30 disabled:pointer-events-none"><i class="fa-solid fa-chevron-left text-sm"></i></button>
                                 <span data-page class="min-w-[3.25rem] text-center text-sm text-gray-300 whitespace-nowrap"></span>
-                                <button type="button" onclick="changePage('current', 1)" aria-label="下一頁" class="w-9 h-9 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors disabled:opacity-30 disabled:pointer-events-none"><i class="fa-solid fa-chevron-right text-sm"></i></button>
+                                <button type="button" onclick="changePage('current', 1)" aria-label="下一頁" class="w-9 h-9 bg-cyber-black border border-cyber-accent text-cyber-accent flex items-center justify-center hover:bg-cyber-accent hover:text-black transition-colors disabled:opacity-30 disabled:pointer-events-none"><i class="fa-solid fa-chevron-right text-sm"></i></button>
                             </div>
-                        </div>
-                        
+                </div>
+
                         <!-- 搜尋與分類 -->
                         <div class="flex gap-2 mb-4">
                             <div class="relative flex-1 min-w-0">
                                 <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm pointer-events-none"></i>
-                                <input id="current-search" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" maxlength="60" aria-label="搜尋產品或品牌" placeholder="搜尋產品" class="w-full h-11 pl-9 pr-10 rounded-none bg-cyber-black border border-gray-700 text-white text-base placeholder:text-gray-500 focus:outline-none focus:border-cyber-yellow">
+                                <input id="current-search" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" maxlength="60" aria-label="搜尋產品或品牌" placeholder="搜尋產品" class="w-full h-11 pl-9 pr-10 rounded-none bg-cyber-black border border-gray-700 text-white text-base placeholder:text-gray-500 focus:outline-none focus:border-cyber-accent">
                                 <button type="button" id="current-search-clear" aria-label="清除搜尋" class="hidden absolute right-0 top-0 w-10 h-11 text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
                             </div>
                             <div class="relative coop-select shrink-0">
-                                <select id="current-cats" aria-label="產品分類" style="color-scheme: dark" class="w-full h-11 pl-3 pr-8 rounded-none appearance-none bg-cyber-black border border-gray-700 text-white text-base cursor-pointer focus:outline-none focus:border-cyber-yellow"></select>
+                                <select id="current-cats" aria-label="產品分類" style="color-scheme: dark" class="w-full h-11 pl-3 pr-8 rounded-none appearance-none bg-cyber-black border border-gray-700 text-white text-base cursor-pointer focus:outline-none focus:border-cyber-accent"></select>
                                 <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 text-xs pointer-events-none"></i>
                             </div>
                         </div>
 
                         <div id="current-collab-content" class="collab-grid w-full"></div>
                         <div data-pager="current" class="pager-bottom items-center">
-                                <button type="button" onclick="changePage('current', -1)" aria-label="上一頁" class="w-11 h-11 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors disabled:opacity-30 disabled:pointer-events-none"><i class="fa-solid fa-chevron-left text-sm"></i></button>
+                                <button type="button" onclick="changePage('current', -1)" aria-label="上一頁" class="w-11 h-11 bg-cyber-black border border-cyber-accent text-cyber-accent flex items-center justify-center hover:bg-cyber-accent hover:text-black transition-colors disabled:opacity-30 disabled:pointer-events-none"><i class="fa-solid fa-chevron-left text-sm"></i></button>
                                 <span data-page class="min-w-[3.25rem] text-center text-sm text-gray-300 whitespace-nowrap"></span>
-                                <button type="button" onclick="changePage('current', 1)" aria-label="下一頁" class="w-11 h-11 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors disabled:opacity-30 disabled:pointer-events-none"><i class="fa-solid fa-chevron-right text-sm"></i></button>
+                                <button type="button" onclick="changePage('current', 1)" aria-label="下一頁" class="w-11 h-11 bg-cyber-black border border-cyber-accent text-cyber-accent flex items-center justify-center hover:bg-cyber-accent hover:text-black transition-colors disabled:opacity-30 disabled:pointer-events-none"><i class="fa-solid fa-chevron-right text-sm"></i></button>
                             </div>
                         <div id="current-empty" class="hidden py-10 text-center text-sm text-gray-300">
                             <p id="current-empty-text" aria-live="polite" class="mb-4"></p>
                             <div class="flex flex-wrap justify-center gap-3">
-                                <button type="button" id="go-past" class="px-5 py-2.5 border border-cyber-yellow text-cyber-yellow font-bold hover:bg-cyber-yellow hover:text-black transition-colors">到過往紀錄看</button>
-                                <button type="button" id="current-reset" class="px-5 py-2.5 border border-cyber-yellow text-cyber-yellow font-bold hover:bg-cyber-yellow hover:text-black transition-colors">看全部產品</button>
+                                <button type="button" id="go-past" class="px-5 py-2.5 border border-cyber-accent text-cyber-accent font-bold hover:bg-cyber-accent hover:text-black transition-colors">到過往紀錄看</button>
+                                <button type="button" id="current-reset" class="px-5 py-2.5 border border-cyber-accent text-cyber-accent font-bold hover:bg-cyber-accent hover:text-black transition-colors">看全部產品</button>
                             </div>
                         </div>
-                    </div>
 
-                    <details id="past-archives" class="group/details border border-cyber-gray/60 bg-cyber-dark/80 mt-5 open:bg-cyber-dark transition-all duration-300">
-                        <summary class="px-3 py-4 lg:px-4 text-cyber-yellow font-orbitron text-sm flex justify-between items-center hover:bg-cyber-gray/40 transition cursor-pointer select-none">
-                            <div class="flex items-center gap-x-2 flex-1 pr-2">
-                                <i class="fa-solid fa-box-archive text-sm sm:text-lg shrink-0"></i> 
-                                <span class="font-bold tracking-wider text-[11px] sm:text-sm break-words">PAST_ARCHIVES</span>
-                                <span class="font-mono text-xs text-gray-400 font-normal tracking-normal shrink-0">// 過往紀錄</span>
-                            </div>
-                            <i class="fa-solid fa-chevron-down transition-transform duration-300 group-open/details:rotate-180 text-lg shrink-0 ml-2"></i>
-                        </summary>
-                        <div class="coop-past border-t border-cyber-gray/60 cursor-default bg-cyber-black">
+                <details id="past-archives">
+                    <summary><b>ARCHIVE <small>過往紀錄</small></b><i class="rule"></i><span class="sq"><i class="fa-solid fa-chevron-down"></i></span></summary>
+                    <div class="coop-past">
                             <!-- 過往紀錄自己的搜尋與分類 -->
                             <div class="flex gap-2 mb-4">
                                 <div class="relative flex-1 min-w-0">
                                     <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm pointer-events-none"></i>
-                                    <input id="past-search" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" maxlength="60" aria-label="搜尋過往紀錄" placeholder="搜尋" class="w-full h-11 pl-9 pr-10 rounded-none bg-cyber-black border border-gray-700 text-white text-base placeholder:text-gray-500 focus:outline-none focus:border-cyber-yellow">
+                                    <input id="past-search" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" maxlength="60" aria-label="搜尋過往紀錄" placeholder="搜尋" class="w-full h-11 pl-9 pr-10 rounded-none bg-cyber-black border border-gray-700 text-white text-base placeholder:text-gray-500 focus:outline-none focus:border-cyber-accent">
                                     <button type="button" id="past-search-clear" aria-label="清除搜尋" class="hidden absolute right-0 top-0 w-10 h-11 text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
                                 </div>
                                 <div class="relative coop-select shrink-0">
-                                    <select id="past-cats" aria-label="過往紀錄分類" style="color-scheme: dark" class="w-full h-11 pl-3 pr-8 rounded-none appearance-none bg-cyber-black border border-gray-700 text-white text-base cursor-pointer focus:outline-none focus:border-cyber-yellow"></select>
+                                    <select id="past-cats" aria-label="過往紀錄分類" style="color-scheme: dark" class="w-full h-11 pl-3 pr-8 rounded-none appearance-none bg-cyber-black border border-gray-700 text-white text-base cursor-pointer focus:outline-none focus:border-cyber-accent"></select>
                                     <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 text-xs pointer-events-none"></i>
                                 </div>
                             </div>
                             <div class="flex flex-wrap items-center justify-between border-b border-cyber-gray/50 pb-3 mb-4 gap-3">
                                 <div id="collab-tabs" class="flex flex-wrap gap-2"></div>
                                 <div data-pager="past" class="pager-top items-center gap-2 shrink-0 ml-auto">
-                                    <button type="button" onclick="changePage('past', -1)" aria-label="上一頁" class="w-9 h-9 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors disabled:opacity-30 disabled:pointer-events-none"><i class="fa-solid fa-chevron-left text-sm"></i></button>
+                                    <button type="button" onclick="changePage('past', -1)" aria-label="上一頁" class="w-9 h-9 bg-cyber-black border border-cyber-accent text-cyber-accent flex items-center justify-center hover:bg-cyber-accent hover:text-black transition-colors disabled:opacity-30 disabled:pointer-events-none"><i class="fa-solid fa-chevron-left text-sm"></i></button>
                                     <span data-page class="min-w-[3.25rem] text-center text-sm text-gray-300 whitespace-nowrap"></span>
-                                    <button type="button" onclick="changePage('past', 1)" aria-label="下一頁" class="w-9 h-9 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors disabled:opacity-30 disabled:pointer-events-none"><i class="fa-solid fa-chevron-right text-sm"></i></button>
+                                    <button type="button" onclick="changePage('past', 1)" aria-label="下一頁" class="w-9 h-9 bg-cyber-black border border-cyber-accent text-cyber-accent flex items-center justify-center hover:bg-cyber-accent hover:text-black transition-colors disabled:opacity-30 disabled:pointer-events-none"><i class="fa-solid fa-chevron-right text-sm"></i></button>
                                 </div>
                             </div>
                             
@@ -400,25 +264,38 @@
                         <div id="past-empty" class="hidden py-10 text-center text-sm text-gray-300">
                             <p id="past-empty-text" aria-live="polite" class="mb-4"></p>
                             <div class="flex flex-wrap justify-center gap-3">
-                                <button type="button" id="past-reset" class="px-5 py-2.5 border border-cyber-yellow text-cyber-yellow font-bold hover:bg-cyber-yellow hover:text-black transition-colors">看全部紀錄</button>
+                                <button type="button" id="past-reset" class="px-5 py-2.5 border border-cyber-accent text-cyber-accent font-bold hover:bg-cyber-accent hover:text-black transition-colors">看全部紀錄</button>
                             </div>
                         </div>
                         <div data-pager="past" class="pager-bottom items-center">
-                                    <button type="button" onclick="changePage('past', -1)" aria-label="上一頁" class="w-11 h-11 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors disabled:opacity-30 disabled:pointer-events-none"><i class="fa-solid fa-chevron-left text-sm"></i></button>
+                                    <button type="button" onclick="changePage('past', -1)" aria-label="上一頁" class="w-11 h-11 bg-cyber-black border border-cyber-accent text-cyber-accent flex items-center justify-center hover:bg-cyber-accent hover:text-black transition-colors disabled:opacity-30 disabled:pointer-events-none"><i class="fa-solid fa-chevron-left text-sm"></i></button>
                                     <span data-page class="min-w-[3.25rem] text-center text-sm text-gray-300 whitespace-nowrap"></span>
-                                    <button type="button" onclick="changePage('past', 1)" aria-label="下一頁" class="w-11 h-11 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors disabled:opacity-30 disabled:pointer-events-none"><i class="fa-solid fa-chevron-right text-sm"></i></button>
+                                    <button type="button" onclick="changePage('past', 1)" aria-label="下一頁" class="w-11 h-11 bg-cyber-black border border-cyber-accent text-cyber-accent flex items-center justify-center hover:bg-cyber-accent hover:text-black transition-colors disabled:opacity-30 disabled:pointer-events-none"><i class="fa-solid fa-chevron-right text-sm"></i></button>
                                 </div>
                         </div>
                     </details>
-                    <div class="corner-br" style="background-color: #fcee0a;"></div>
-                </div>
+            </section>
+            </div>
 
+            <!-- 3D 線稿鍵盤（js/cyber.js） -->
+            <section class="box box-kb">
+                <div class="lines" aria-hidden="true"><i></i><i></i></div>
+                <div class="motto" aria-hidden="true">虛實共融</div>
+                <canvas id="kb" role="img" aria-label="可旋轉的 3D 磁軸鍵盤分解圖：鍵帽、磁軸、定位板、電路板、外殼"></canvas>
             </section>
         </main>
     </div>
 
-    <footer class="w-full text-center py-6 text-xs tracking-widest text-gray-400 font-mono relative z-10 mt-auto border-t border-cyber-gray bg-cyber-black">
-        <p>© 2026 HsiaoTzuOWO. ALL RIGHTS RESERVED.</p>
+    <!-- 跑馬燈：三段一樣的字接成無縫循環，改字時三段都要改 -->
+    <div class="ticker" aria-hidden="true">
+        <span>HSIAOTZUOWO<i>///</i>虛實共融的創作者<i>///</i>TECH_CREATOR<i>///</i>IG 45K<i>///</i>鍵盤<i>///</i>滑鼠<i>///</i>螢幕<i>///</i>耳機<i>///</i>桌搭<i>///</i>CORSAIR<i>///</i>GRAVASTAR<i>///</i>RAZER<i>///</i>ROG<i>///</i>MSI<i>///</i>THERMALTAKE<i>///</i>LOGITECH<i>///</i>合作邀約 HsiaoTzuOWO@gmail.com<i>///</i>EVOLVE OR DIE<i>///</i></span>
+        <span>HSIAOTZUOWO<i>///</i>虛實共融的創作者<i>///</i>TECH_CREATOR<i>///</i>IG 45K<i>///</i>鍵盤<i>///</i>滑鼠<i>///</i>螢幕<i>///</i>耳機<i>///</i>桌搭<i>///</i>CORSAIR<i>///</i>GRAVASTAR<i>///</i>RAZER<i>///</i>ROG<i>///</i>MSI<i>///</i>THERMALTAKE<i>///</i>LOGITECH<i>///</i>合作邀約 HsiaoTzuOWO@gmail.com<i>///</i>EVOLVE OR DIE<i>///</i></span>
+        <span>HSIAOTZUOWO<i>///</i>虛實共融的創作者<i>///</i>TECH_CREATOR<i>///</i>IG 45K<i>///</i>鍵盤<i>///</i>滑鼠<i>///</i>螢幕<i>///</i>耳機<i>///</i>桌搭<i>///</i>CORSAIR<i>///</i>GRAVASTAR<i>///</i>RAZER<i>///</i>ROG<i>///</i>MSI<i>///</i>THERMALTAKE<i>///</i>LOGITECH<i>///</i>合作邀約 HsiaoTzuOWO@gmail.com<i>///</i>EVOLVE OR DIE<i>///</i></span>
+    </div>
+
+    <footer class="foot">
+        <p>© 2027 HsiaoTzuOWO. ALL RIGHTS RESERVED.</p>
+        <p>EVOLVE OR DIE</p>
     </footer>
 
     <script>
@@ -426,25 +303,27 @@
         // 將載入移除機制安全包裹，防止任何腳本錯誤卡死畫面
         function removeLoadingScreen() {
             const screen = document.getElementById('loading-screen');
-            const app = document.getElementById('app-wrapper');
-            if (screen) {
-                screen.style.transform = 'scale(1.5)';
-                screen.style.opacity = '0';
-                screen.style.pointerEvents = 'none';
-                setTimeout(() => screen.remove(), 800);
+            if (screen && !screen.classList.contains('is-done')) {
+                screen.classList.add('is-done');
+                document.documentElement.classList.add('ready');
+                window.dispatchEvent(new Event('site-ready')); // 通知 js/motion.js 開始進場
+                setTimeout(() => screen.remove(), 1300);
             }
-            if (app) app.style.opacity = '1';
         }
 
-        // 不再等所有圖片載完 (window.onload)，頁面結構好了就開始跑進度條，約 1.2 秒後進入網站
+        // 不再等所有圖片載完 (window.onload)，頁面結構好了就開始數到 100，約 1.7 秒後進入網站
         document.addEventListener('DOMContentLoaded', () => {
-            const bar = document.getElementById('loading-bar');
-            if (bar) setTimeout(() => { bar.style.width = '100%'; }, 50);
-            setTimeout(removeLoadingScreen, 1200);
+            const num = document.getElementById('loading-num'), began = performance.now();
+            const count = setInterval(() => {
+                const p = Math.min(1, (performance.now() - began) / 1400);
+                if (num) num.textContent = String(Math.round((1 - (1 - p) ** 2) * 100)).padStart(3, '0');
+                if (p === 1) clearInterval(count);
+            }, 40);
+            setTimeout(removeLoadingScreen, 1700);
         });
 
-        // 雙重保險：任何原因卡住，2.5 秒後也強制移除
-        setTimeout(removeLoadingScreen, 2500);
+        // 雙重保險：任何原因卡住，4 秒後也強制移除
+        setTimeout(removeLoadingScreen, 4000);
 
         /* ================= 2. 設備切換邏輯 ================= */
         const btnMobile = document.getElementById('btn-mobile');
@@ -454,10 +333,10 @@
         btnMobile.onclick = () => {
             document.body.classList.add('force-mobile');
             appWrapper.classList.add('max-w-[420px]');
-            btnMobile.classList.replace('text-gray-500', 'text-cyber-cyan');
-            btnMobile.classList.add('bg-cyber-cyan/20');
-            btnDesktop.classList.replace('text-cyber-cyan', 'text-gray-500');
-            btnDesktop.classList.remove('bg-cyber-cyan/20');
+            btnMobile.classList.replace('text-gray-500', 'text-cyber-accent');
+            btnMobile.classList.add('bg-cyber-accent/20');
+            btnDesktop.classList.replace('text-cyber-accent', 'text-gray-500');
+            btnDesktop.classList.remove('bg-cyber-accent/20');
             
             resetGrids();
         };
@@ -465,10 +344,10 @@
         btnDesktop.onclick = () => {
             document.body.classList.remove('force-mobile');
             appWrapper.classList.remove('max-w-[420px]');
-            btnDesktop.classList.replace('text-gray-500', 'text-cyber-cyan');
-            btnDesktop.classList.add('bg-cyber-cyan/20');
-            btnMobile.classList.replace('text-cyber-cyan', 'text-gray-500');
-            btnMobile.classList.remove('bg-cyber-cyan/20');
+            btnDesktop.classList.replace('text-gray-500', 'text-cyber-accent');
+            btnDesktop.classList.add('bg-cyber-accent/20');
+            btnMobile.classList.replace('text-cyber-accent', 'text-gray-500');
+            btnMobile.classList.remove('bg-cyber-accent/20');
             
             resetGrids();
         };
@@ -477,7 +356,7 @@
         function showCopyNotice(message) {
             const notice = document.createElement('div');
             notice.textContent = message;
-            notice.className = 'fixed bottom-20 left-1/2 -translate-x-1/2 bg-cyber-yellow text-cyber-black font-orbitron font-bold text-sm px-6 py-3 z-50 animate-pulse rounded shadow-lg shadow-cyber-yellow/50 tracking-wider';
+            notice.className = 'fixed bottom-20 left-1/2 -translate-x-1/2 bg-cyber-accent text-cyber-black font-display font-bold text-sm px-6 py-3 z-50 animate-pulse rounded shadow-lg shadow-cyber-accent/50 tracking-wider';
             document.body.appendChild(notice);
             setTimeout(() => notice.remove(), 1800);
         }
@@ -640,7 +519,7 @@
             tabs.innerHTML = '';
             [...(isFiltering('past') ? [ALL_YEARS] : []), ...YEARS.slice(1)].forEach(year => {
                 const btn = document.createElement('button');
-                btn.className = `px-3 py-1 text-sm font-orbitron border-2 transition-colors font-bold shrink-0 ${year === currentPastYear ? 'bg-cyber-yellow text-cyber-black border-cyber-yellow' : 'bg-transparent text-gray-400 border-cyber-gray hover:text-cyber-yellow hover:border-cyber-yellow'}`;
+                btn.className = `px-3 py-1 text-sm font-display border-2 transition-colors font-bold shrink-0 ${year === currentPastYear ? 'bg-cyber-accent text-cyber-black border-cyber-accent' : 'bg-transparent text-gray-400 border-cyber-gray hover:text-cyber-accent hover:border-cyber-accent'}`;
                 btn.innerText = isFiltering('past') ? `${year} (${getEntries('past', year).length})` : year;
                 btn.onclick = (e) => {
                     e.preventDefault();
@@ -659,17 +538,17 @@
         // yearLabel：多個年份列在一起時，在圖片左下角標出年份
         function createCollabCard(item, yearLabel = '') {
             const promoHTML = item.promoCode ? `
-                <div class="mt-auto flex-shrink-0 flex items-center justify-between bg-cyber-dark border border-cyber-yellow/50 pl-2 sm:pl-3 pr-1.5 sm:pr-2 py-0.5 sm:py-1 rounded-sm shadow-inner shadow-cyber-yellow/10">
-                    <span class="font-mono text-[9px] sm:text-xs font-bold text-cyber-yellow tracking-wider truncate mr-1">CODE: ${escapeHTML(item.promoCode)}</span>
-                    <button type="button" data-copy-code aria-label="複製優惠碼" class="text-cyber-yellow hover:text-white p-1 border-l border-cyber-yellow/50 pl-1.5 sm:pl-2"><i class="fa-regular fa-clone text-xs sm:text-sm"></i></button>
+                <div class="promo mt-auto flex-shrink-0 flex items-center justify-between pl-2">
+                    <span class="font-mono text-xs font-bold truncate mr-1">CODE: ${escapeHTML(item.promoCode)}</span>
+                    <button type="button" data-copy-code aria-label="複製優惠碼" class=""><i class="fa-regular fa-clone text-xs sm:text-sm"></i></button>
                 </div>
             ` : '';
 
             const isDescEmpty = !item.desc || item.desc.trim() === "";
             // title 移除 mb 節省高度
-            const titleClass = isDescEmpty ? "card-title text-white font-black tracking-wide line-clamp-2 group-hover:text-cyber-cyan transition-colors" : "card-title has-desc text-white font-bold truncate group-hover:text-cyber-cyan mb-0 transition-colors";
+            const titleClass = isDescEmpty ? "card-title text-white font-black tracking-wide line-clamp-2" : `card-title has-desc text-white font-bold shrink-0 ${item.promoCode ? "has-code truncate" : "line-clamp-2"}`;
             // desc 變小、行高變窄、移除 mb-1 變成 mb-0，徹底讓出空間
-            const descHTML = isDescEmpty ? "" : `<p class="text-[10px] sm:text-[11px] text-gray-300 line-clamp-2 leading-tight flex-shrink-0 mb-0 font-medium">${escapeHTML(item.desc)}</p>`;
+            const descHTML = isDescEmpty ? "" : `<p class="text-xs sm:text-[13px] text-gray-300 ${item.promoCode ? "line-clamp-1 sm:line-clamp-2" : "line-clamp-2"} leading-tight flex-shrink-0 mb-0 font-medium">${escapeHTML(item.desc)}</p>`;
 
             const fallbackImg = `onerror="this.onerror=null;this.src='https://placehold.co/400x400/1a1a24/ffffff?text=NO+IMAGE';"`;
 
@@ -681,7 +560,7 @@
                 card.target = '_blank';
                 card.rel = 'noopener noreferrer';
             }
-            card.className = "flex flex-row bg-cyber-gray/40 border border-cyber-gray/80 hover:border-cyber-cyan transition h-full group overflow-hidden w-full";
+            card.className = "flex flex-row bg-cyber-gray/40 border border-cyber-gray/80 hover:border-cyber-accent transition h-full group overflow-hidden w-full";
 
             // GA4 點擊追蹤（用 addEventListener，不再把產品名稱塞進 onclick 字串）
             card.addEventListener('click', () => trackProductClick(item.name, item.type));
@@ -689,13 +568,13 @@
             card.innerHTML = `
                 <div class="h-full aspect-square flex-shrink-0 relative border-r border-cyber-gray/80 bg-cyber-black overflow-hidden">
                     <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" loading="lazy" decoding="async" ${fallbackImg} class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition duration-500">
-                    <div class="card-type absolute top-0 left-0 bg-cyber-dark/95 px-1.5 py-0.5 text-[9px] text-cyber-cyan border-b border-r border-cyber-cyan/60 font-orbitron font-bold tracking-wider">${escapeHTML(item.type)}</div>
-                    ${yearLabel ? `<div class="absolute bottom-0 left-0 bg-cyber-black/90 px-2 py-0.5 text-xs text-cyber-yellow font-bold">${escapeHTML(yearLabel)}</div>` : ''}
+                    <div class="card-type absolute top-0 left-0 bg-cyber-dark/95 px-1.5 py-0.5 text-[9px] text-cyber-accent border-b border-r border-cyber-accent/60 font-display font-bold tracking-wider">${escapeHTML(item.type)}</div>
+                    ${yearLabel ? `<div class="absolute bottom-0 left-0 bg-cyber-black/90 px-2 py-0.5 text-xs text-cyber-accent font-bold">${escapeHTML(yearLabel)}</div>` : ''}
                 </div>
                 <!-- 縮小了上下 padding (py-2.5 -> py-2) 爭取空間 -->
                 <div class="py-2 px-2.5 sm:px-3 flex flex-col flex-1 min-w-0">
                     <!-- 加入 min-h-0 是最重要的！它可以允許 flexbox 收縮而不會被過長的兩行字強硬撐破邊界 -->
-                    <div class="flex-grow flex flex-col ${isDescEmpty ? 'justify-center pb-1' : 'justify-start'} overflow-hidden min-h-0">
+                    <div class="flex-grow flex flex-col justify-center ${isDescEmpty ? 'pb-1' : 'gap-1'} overflow-hidden min-h-0">
                         <h4 class="${titleClass}">${escapeHTML(item.name)}</h4>
                         ${descHTML}
                     </div>
@@ -844,7 +723,7 @@
                 pager.classList.toggle('!hidden', pages === 1);
                 prev.disabled = page === 1;
                 next.disabled = page === pages;
-                pager.querySelector('[data-page]').textContent = `${page} / ${pages}`;
+                pager.querySelector('[data-page]').textContent = `${String(page).padStart(2, '0')} / ${String(pages).padStart(2, '0')}`;
             });
         }
 
@@ -907,7 +786,7 @@
                 card.rel = 'noopener noreferrer';
 
                 const aspectClass = video.isShorts ? 'aspect-[9/16]' : 'aspect-video';
-                card.className = `h-full shrink-0 snap-center relative block group border-2 border-cyber-gray hover:border-cyber-cyan transition-all overflow-hidden bg-cyber-black ${aspectClass}`;
+                card.className = `h-full shrink-0 snap-center relative block group border-2 border-cyber-gray hover:border-cyber-accent transition-all overflow-hidden bg-cyber-black ${aspectClass}`;
 
                 // 全部用 DOM API + textContent 建立，標題裡就算有 HTML 也只會被當成文字 (XSS 防護)
                 const img = document.createElement('img');
@@ -923,11 +802,11 @@
                 overlay.className = 'absolute bottom-0 left-0 w-full p-2 sm:p-3 bg-gradient-to-t from-black via-black/80 to-transparent pointer-events-none';
 
                 const date = document.createElement('div');
-                date.className = 'text-[9px] sm:text-[10px] text-cyber-cyan font-mono bg-black/70 inline-block px-1.5 py-0.5 mb-1 sm:mb-1.5 font-bold tracking-widest';
+                date.className = 'text-[9px] sm:text-[10px] text-cyber-accent font-mono bg-black/70 inline-block px-1.5 py-0.5 mb-1 sm:mb-1.5 font-bold tracking-widest';
                 date.textContent = video.pubDate || '';
 
                 const title = document.createElement('h3');
-                title.className = 'font-orbitron font-bold text-xs sm:text-sm text-white group-hover:text-cyber-cyan line-clamp-2 leading-tight';
+                title.className = 'font-display font-bold text-xs sm:text-sm text-white group-hover:text-cyber-accent line-clamp-2 leading-tight';
                 title.textContent = video.title || '';
 
                 overlay.append(date, title);
@@ -943,10 +822,10 @@
             card.href = YT_CHANNEL_URL;
             card.target = '_blank';
             card.rel = 'noopener noreferrer';
-            card.className = 'h-full w-full flex flex-col items-center justify-center gap-3 border-2 border-dashed border-cyber-gray hover:border-cyber-cyan text-gray-300 hover:text-cyber-cyan transition-all bg-cyber-black';
+            card.className = 'h-full w-full flex flex-col items-center justify-center gap-3 border-2 border-dashed border-cyber-gray hover:border-cyber-accent text-gray-300 hover:text-cyber-accent transition-all bg-cyber-black';
             card.innerHTML = `
                 <svg class="w-10 h-10 fill-current text-red-500" viewBox="0 0 576 512" aria-hidden="true"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg>
-                <span class="font-orbitron font-bold tracking-widest text-sm">OPEN_CHANNEL</span>
+                <span class="font-display font-bold tracking-widest text-sm">OPEN_CHANNEL</span>
                 <span class="font-mono text-xs opacity-80">// 前往 YouTube 頻道看最新影片</span>
             `;
             carousel.appendChild(card);
@@ -1025,12 +904,12 @@
 
                 renderYouTubeVideos(latestVideos);
                 statusEl.textContent = 'SYNC_COMPLETE';
-                statusEl.classList.replace('text-cyber-yellow', 'text-cyber-cyan');
+                statusEl.classList.replace('text-cyber-accent', 'text-cyber-accent');
 
             } catch (error) {
                 console.warn('[NEO_OS] Both YouTube APIs failed. Showing channel link.', error);
                 statusEl.textContent = 'SYNC_BACKUP';
-                statusEl.classList.replace('text-cyber-yellow', 'text-cyber-pink');
+                statusEl.classList.replace('text-cyber-accent', 'text-cyber-red');
                 renderYouTubeFallback();
             }
         }
@@ -1112,7 +991,7 @@
                 const notice = document.createElement('div');
                 notice.id = 'cyber-warning';
                 notice.innerText = msg;
-                notice.className = 'fixed top-20 left-1/2 -translate-x-1/2 bg-cyber-pink text-white font-orbitron font-bold text-sm sm:text-base px-6 py-3 z-[9999] animate-pulse rounded shadow-[0_0_20px_#ff003c] tracking-wider border border-white/50 backdrop-blur-sm pointer-events-none whitespace-nowrap';
+                notice.className = 'fixed top-20 left-1/2 -translate-x-1/2 bg-cyber-red text-white font-display font-bold text-sm sm:text-base px-6 py-3 z-[9999] animate-pulse rounded shadow-[0_0_20px_#ff003c] tracking-wider border border-white/50 backdrop-blur-sm pointer-events-none whitespace-nowrap';
                 document.body.appendChild(notice);
                 setTimeout(() => notice.remove(), 2500);
             };
@@ -1155,5 +1034,8 @@
             initSecurityProtocols();
         });
     </script>
+    <!-- 首頁 3D 鍵盤 -->
+    <script src="./js/cyber.js" defer></script>
+    <script src="./js/motion.js" defer></script>
 </body>
 </html>

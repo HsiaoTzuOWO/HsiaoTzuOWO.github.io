@@ -4,21 +4,11 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        cyber: { black: '#050505', dark: '#0a0a12', cyan: '#00f3ff', pink: '#ff003c', yellow: '#fcee0a', purple: '#b026ff', gray: '#1a1a24' },
+        cyber: { black: '#08080a', dark: '#0e0e11', accent: 'rgb(var(--c) / <alpha-value>)', red: '#ff003c', gray: '#2a2a30' },
       },
       fontFamily: {
-        orbitron: ['Orbitron', 'sans-serif'],
+        display: ['Tektur', '"Noto Sans TC"', 'sans-serif'],
         mono: ['"Share Tech Mono"', 'monospace'],
-      },
-      animation: {
-        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'grid-move': 'grid-move 1s linear infinite',
-      },
-      keyframes: {
-        'grid-move': {
-          '0%': { backgroundPosition: '0 0' },
-          '100%': { backgroundPosition: '0 50px' },
-        },
       },
     },
   },
