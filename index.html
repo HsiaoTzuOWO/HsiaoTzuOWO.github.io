@@ -341,11 +341,11 @@
                         <div class="flex gap-2 mb-4">
                             <div class="relative flex-1 min-w-0">
                                 <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm pointer-events-none"></i>
-                                <input id="product-search" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" maxlength="60" aria-label="搜尋產品或品牌" placeholder="搜尋產品" class="w-full h-11 pl-9 pr-10 rounded-none bg-cyber-black border border-gray-700 text-white text-base placeholder:text-gray-500 focus:outline-none focus:border-cyber-yellow">
-                                <button type="button" id="product-search-clear" aria-label="清除搜尋" class="hidden absolute right-0 top-0 w-10 h-11 text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+                                <input id="current-search" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" maxlength="60" aria-label="搜尋產品或品牌" placeholder="搜尋產品" class="w-full h-11 pl-9 pr-10 rounded-none bg-cyber-black border border-gray-700 text-white text-base placeholder:text-gray-500 focus:outline-none focus:border-cyber-yellow">
+                                <button type="button" id="current-search-clear" aria-label="清除搜尋" class="hidden absolute right-0 top-0 w-10 h-11 text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
                             </div>
                             <div class="relative coop-select shrink-0">
-                                <select id="product-cats" aria-label="產品分類" style="color-scheme: dark" class="w-full h-11 pl-3 pr-8 rounded-none appearance-none bg-cyber-black border border-gray-700 text-white text-base cursor-pointer focus:outline-none focus:border-cyber-yellow"></select>
+                                <select id="current-cats" aria-label="產品分類" style="color-scheme: dark" class="w-full h-11 pl-3 pr-8 rounded-none appearance-none bg-cyber-black border border-gray-700 text-white text-base cursor-pointer focus:outline-none focus:border-cyber-yellow"></select>
                                 <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 text-xs pointer-events-none"></i>
                             </div>
                         </div>
@@ -356,9 +356,12 @@
                                 <span data-page class="min-w-[3.25rem] text-center text-sm text-gray-300 whitespace-nowrap"></span>
                                 <button type="button" onclick="changePage('current', 1)" aria-label="下一頁" class="w-11 h-11 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors disabled:opacity-30 disabled:pointer-events-none"><i class="fa-solid fa-chevron-right text-sm"></i></button>
                             </div>
-                        <div id="product-empty" class="hidden py-10 text-center text-sm text-gray-300">
-                            <p id="product-empty-text" aria-live="polite" class="mb-4"></p>
-                            <button type="button" id="product-reset" class="px-5 py-2.5 border border-cyber-yellow text-cyber-yellow font-bold hover:bg-cyber-yellow hover:text-black transition-colors">看全部產品</button>
+                        <div id="current-empty" class="hidden py-10 text-center text-sm text-gray-300">
+                            <p id="current-empty-text" aria-live="polite" class="mb-4"></p>
+                            <div class="flex flex-wrap justify-center gap-3">
+                                <button type="button" id="go-past" class="px-5 py-2.5 border border-cyber-yellow text-cyber-yellow font-bold hover:bg-cyber-yellow hover:text-black transition-colors">到過往紀錄看</button>
+                                <button type="button" id="current-reset" class="px-5 py-2.5 border border-cyber-yellow text-cyber-yellow font-bold hover:bg-cyber-yellow hover:text-black transition-colors">看全部產品</button>
+                            </div>
                         </div>
                     </div>
 
@@ -367,11 +370,23 @@
                             <div class="flex items-center gap-x-2 flex-1 pr-2">
                                 <i class="fa-solid fa-box-archive text-sm sm:text-lg shrink-0"></i> 
                                 <span class="font-bold tracking-wider text-[11px] sm:text-sm break-words">PAST_ARCHIVES</span>
-                                <span id="past-label" class="font-mono text-xs text-gray-400 font-normal tracking-normal shrink-0">// 過往紀錄</span>
+                                <span class="font-mono text-xs text-gray-400 font-normal tracking-normal shrink-0">// 過往紀錄</span>
                             </div>
                             <i class="fa-solid fa-chevron-down transition-transform duration-300 group-open/details:rotate-180 text-lg shrink-0 ml-2"></i>
                         </summary>
                         <div class="coop-past border-t border-cyber-gray/60 cursor-default bg-cyber-black">
+                            <!-- 過往紀錄自己的搜尋與分類 -->
+                            <div class="flex gap-2 mb-4">
+                                <div class="relative flex-1 min-w-0">
+                                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm pointer-events-none"></i>
+                                    <input id="past-search" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" maxlength="60" aria-label="搜尋過往紀錄" placeholder="搜尋" class="w-full h-11 pl-9 pr-10 rounded-none bg-cyber-black border border-gray-700 text-white text-base placeholder:text-gray-500 focus:outline-none focus:border-cyber-yellow">
+                                    <button type="button" id="past-search-clear" aria-label="清除搜尋" class="hidden absolute right-0 top-0 w-10 h-11 text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+                                </div>
+                                <div class="relative coop-select shrink-0">
+                                    <select id="past-cats" aria-label="過往紀錄分類" style="color-scheme: dark" class="w-full h-11 pl-3 pr-8 rounded-none appearance-none bg-cyber-black border border-gray-700 text-white text-base cursor-pointer focus:outline-none focus:border-cyber-yellow"></select>
+                                    <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 text-xs pointer-events-none"></i>
+                                </div>
+                            </div>
                             <div class="flex flex-wrap items-center justify-between border-b border-cyber-gray/50 pb-3 mb-4 gap-3">
                                 <div id="collab-tabs" class="flex flex-wrap gap-2"></div>
                                 <div data-pager="past" class="pager-top items-center gap-2 shrink-0 ml-auto">
@@ -382,6 +397,12 @@
                             </div>
                             
                             <div id="past-collab-content" class="collab-grid w-full"></div>
+                        <div id="past-empty" class="hidden py-10 text-center text-sm text-gray-300">
+                            <p id="past-empty-text" aria-live="polite" class="mb-4"></p>
+                            <div class="flex flex-wrap justify-center gap-3">
+                                <button type="button" id="past-reset" class="px-5 py-2.5 border border-cyber-yellow text-cyber-yellow font-bold hover:bg-cyber-yellow hover:text-black transition-colors">看全部紀錄</button>
+                            </div>
+                        </div>
                         <div data-pager="past" class="pager-bottom items-center">
                                     <button type="button" onclick="changePage('past', -1)" aria-label="上一頁" class="w-11 h-11 bg-cyber-black border border-cyber-yellow text-cyber-yellow flex items-center justify-center hover:bg-cyber-yellow hover:text-black transition-colors disabled:opacity-30 disabled:pointer-events-none"><i class="fa-solid fa-chevron-left text-sm"></i></button>
                                     <span data-page class="min-w-[3.25rem] text-center text-sm text-gray-300 whitespace-nowrap"></span>
@@ -526,8 +547,8 @@
 
         // 各區塊目前在第幾頁
         const pageState = { current: 1, past: 1 };
-        // 搜尋與分類的狀態
-        const productFilter = { text: '', cat: '全部分類' };
+        // 搜尋與分類的狀態：今年與過往紀錄各自獨立
+        const filters = { current: { text: '', cat: '全部分類' }, past: { text: '', cat: '全部分類' } };
 
         // ★ 目前主打的年份。跨年時把 "2026" 改成 "2027"，2026 的產品就會整批出現在「過往紀錄」
         //   改之前，"2027" 裡的產品不會顯示，可以先慢慢填好
@@ -611,15 +632,16 @@
 
         // 第一個是主打年份，後面是過往紀錄（比主打年份早、而且有產品的年份）
         const YEARS = [CURRENT_YEAR, ...Object.keys(collabData).filter(y => y < CURRENT_YEAR && getItems(y).length > 0).sort((a, b) => b - a)];
+        const ALL_YEARS = '全部'; // 搜尋過往紀錄時，先把所有年份的結果列在一起
         let currentPastYear = YEARS[1];
 
         function renderCollabTabs() {
             const tabs = document.getElementById('collab-tabs');
             tabs.innerHTML = '';
-            YEARS.slice(1).forEach(year => {
+            [...(isFiltering('past') ? [ALL_YEARS] : []), ...YEARS.slice(1)].forEach(year => {
                 const btn = document.createElement('button');
                 btn.className = `px-3 py-1 text-sm font-orbitron border-2 transition-colors font-bold shrink-0 ${year === currentPastYear ? 'bg-cyber-yellow text-cyber-black border-cyber-yellow' : 'bg-transparent text-gray-400 border-cyber-gray hover:text-cyber-yellow hover:border-cyber-yellow'}`;
-                btn.innerText = isFiltering() ? `${year} (${getEntries('past', year).length})` : year;
+                btn.innerText = isFiltering('past') ? `${year} (${getEntries('past', year).length})` : year;
                 btn.onclick = (e) => {
                     e.preventDefault();
                     if (currentPastYear === year) return;
@@ -634,7 +656,8 @@
         // ====================================================================
         // 【核心修正】卡片內部間距極致壓縮，加入 min-h-0 防止文字擠破邊界
         // ====================================================================
-        function createCollabCard(item) {
+        // yearLabel：多個年份列在一起時，在圖片左下角標出年份
+        function createCollabCard(item, yearLabel = '') {
             const promoHTML = item.promoCode ? `
                 <div class="mt-auto flex-shrink-0 flex items-center justify-between bg-cyber-dark border border-cyber-yellow/50 pl-2 sm:pl-3 pr-1.5 sm:pr-2 py-0.5 sm:py-1 rounded-sm shadow-inner shadow-cyber-yellow/10">
                     <span class="font-mono text-[9px] sm:text-xs font-bold text-cyber-yellow tracking-wider truncate mr-1">CODE: ${escapeHTML(item.promoCode)}</span>
@@ -667,6 +690,7 @@
                 <div class="h-full aspect-square flex-shrink-0 relative border-r border-cyber-gray/80 bg-cyber-black overflow-hidden">
                     <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" loading="lazy" decoding="async" ${fallbackImg} class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition duration-500">
                     <div class="card-type absolute top-0 left-0 bg-cyber-dark/95 px-1.5 py-0.5 text-[9px] text-cyber-cyan border-b border-r border-cyber-cyan/60 font-orbitron font-bold tracking-wider">${escapeHTML(item.type)}</div>
+                    ${yearLabel ? `<div class="absolute bottom-0 left-0 bg-cyber-black/90 px-2 py-0.5 text-xs text-cyber-yellow font-bold">${escapeHTML(yearLabel)}</div>` : ''}
                 </div>
                 <!-- 縮小了上下 padding (py-2.5 -> py-2) 爭取空間 -->
                 <div class="py-2 px-2.5 sm:px-3 flex flex-col flex-1 min-w-0">
@@ -726,13 +750,15 @@
             return { item, year, own, text, compact: text.replace(/\s+/g, '') };
         }));
 
-        const isFiltering = () => productFilter.text.trim() !== '' || productFilter.cat !== CAT_ALL;
+        const isFiltering = (section) => filters[section].text.trim() !== '' || filters[section].cat !== CAT_ALL;
         const inCategory = (item, cat) => cat === CAT_ALL || (cat === CAT_CODE ? !!item.promoCode : itemCat(item) === cat);
 
-        // 今年與歷年分開列，搜尋和分類會同時套用到兩邊
-        function getEntries(section, year = section === 'past' ? currentPastYear : CURRENT_YEAR) {
-            const list = productIndex.filter(p => p.year === year && inCategory(p.item, productFilter.cat));
-            const terms = normalize(productFilter.text).split(/\s+/).filter(Boolean);
+        const sectionYears = (section) => section === 'past' ? YEARS.slice(1) : [CURRENT_YEAR];
+
+        // 某一年裡符合條件的產品
+        function getEntries(section, year = section === 'past' ? currentPastYear : CURRENT_YEAR, filter = filters[section]) {
+            const list = productIndex.filter(p => (year === ALL_YEARS ? p.year !== CURRENT_YEAR : p.year === year) && inCategory(p.item, filter.cat));
+            const terms = normalize(filter.text).split(/\s+/).filter(Boolean);
             if (terms.length === 0) return list;
             const direct = (p) => terms.every(t => p.own.includes(t));
             return list
@@ -740,51 +766,66 @@
                 .sort((a, b) => direct(b) - direct(a));
         }
 
-        function renderCategories() {
-            const box = document.getElementById('product-cats');
-            const used = new Set(productIndex.map(p => itemCat(p.item)));
-            const custom = [...used].filter(c => !CAT_ORDER.includes(c) && c !== CAT_OTHER); // 自己新增的分類也會出現
+        // 歷年合計有幾項符合
+        const countPast = (filter) => getEntries('past', ALL_YEARS, filter).length;
+
+        // 分類選單只列出該區塊真的有產品的分類
+        function renderCategories(section) {
+            const list = productIndex.filter(p => sectionYears(section).includes(p.year));
+            const custom = [...new Set(list.map(p => itemCat(p.item)))].filter(c => !CAT_ORDER.includes(c) && c !== CAT_OTHER); // 自己新增的分類也會出現
             const cats = [CAT_ALL, CAT_CODE, ...CAT_ORDER, ...custom, CAT_OTHER]
-                .filter(c => c === CAT_ALL || productIndex.some(p => inCategory(p.item, c)));
-            box.append(...cats.map(cat => new Option(cat, cat)));
+                .filter(c => c === CAT_ALL || list.some(p => inCategory(p.item, c)));
+            document.getElementById(`${section}-cats`).append(...cats.map(cat => new Option(cat, cat)));
         }
 
-        function applyProductFilter() {
-            document.getElementById('product-search-clear').classList.toggle('hidden', productFilter.text === '');
-            document.getElementById('product-cats').value = productFilter.cat;
+        function setFilter(section, changes) {
+            const filter = Object.assign(filters[section], changes);
+            const input = document.getElementById(`${section}-search`);
+            if (input.value !== filter.text) input.value = filter.text;
+            document.getElementById(`${section}-search-clear`).classList.toggle('hidden', filter.text === '');
+            document.getElementById(`${section}-cats`).value = filter.cat;
 
-            // 歷年：標出符合的數量；目前選的年份沒有符合時，切到有符合的那一年
-            const past = document.getElementById('past-archives');
-            const pastYears = YEARS.slice(1);
-            const pastTotal = pastYears.reduce((sum, y) => sum + getEntries('past', y).length, 0);
-            if (pastTotal > 0 && getEntries('past').length === 0) currentPastYear = pastYears.find(y => getEntries('past', y).length > 0);
-            document.getElementById('past-label').textContent = isFiltering() ? `// 過往紀錄 (${pastTotal})` : '// 過往紀錄';
-            past.classList.toggle('hidden', pastYears.length === 0);
-            renderCollabTabs();
-            resetGrids();
+            if (section === 'past') {
+                // 搜尋時先看全部年份，清除後回到最近一年
+                if (isFiltering('past')) currentPastYear = ALL_YEARS;
+                else if (currentPastYear === ALL_YEARS) currentPastYear = YEARS[1];
+                renderCollabTabs();
+            }
+            loadGridContent(section);
 
-            const none = getEntries('current').length === 0;
-            document.getElementById('product-empty').classList.toggle('hidden', !none);
-            document.getElementById('product-empty-text').textContent = none
-                ? (pastTotal > 0 ? `${CURRENT_YEAR} 年沒有符合的產品，過往紀錄有 ${pastTotal} 項` : '找不到符合的產品，換個關鍵字試試看')
-                : '';
-            if (none && pastTotal > 0) past.open = true; // 只有歷年才有時，直接展開
+            const none = getEntries(section).length === 0;
+            const pastHits = section === 'current' && none ? countPast(filter) : 0;
+            document.getElementById(`${section}-empty`).classList.toggle('hidden', !none);
+            document.getElementById(`${section}-empty-text`).textContent = !none ? ''
+                : pastHits > 0 ? `${CURRENT_YEAR} 年沒有符合的產品，過往紀錄有 ${pastHits} 項`
+                : '找不到符合的產品，換個關鍵字試試看';
+            if (section === 'current') document.getElementById('go-past').classList.toggle('hidden', pastHits === 0);
         }
 
         function initProductFinder() {
-            const input = document.getElementById('product-search');
-            const setText = (text) => { productFilter.text = text; applyProductFilter(); };
-            input.addEventListener('input', () => setText(input.value));
-            input.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' && !e.isComposing) input.blur(); // 收起手機鍵盤，看得到結果
-                if (e.key === 'Escape') { input.value = ''; setText(''); }
+            ['current', 'past'].forEach(section => {
+                const input = document.getElementById(`${section}-search`);
+                input.addEventListener('input', () => setFilter(section, { text: input.value }));
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' && !e.isComposing) input.blur(); // 收起手機鍵盤，看得到結果
+                    if (e.key === 'Escape') setFilter(section, { text: '' });
+                });
+                document.getElementById(`${section}-cats`).addEventListener('change', (e) => setFilter(section, { cat: e.target.value }));
+                document.getElementById(`${section}-search-clear`).addEventListener('click', () => { setFilter(section, { text: '' }); input.focus(); });
+                document.getElementById(`${section}-reset`).addEventListener('click', () => setFilter(section, { text: '', cat: CAT_ALL }));
+                initSwipe(section);
+                renderCategories(section);
+                setFilter(section, {});
             });
-            document.getElementById('product-cats').addEventListener('change', (e) => { productFilter.cat = e.target.value; applyProductFilter(); });
-            document.getElementById('product-search-clear').addEventListener('click', () => { input.value = ''; setText(''); input.focus(); });
-            document.getElementById('product-reset').addEventListener('click', () => { input.value = ''; productFilter.cat = CAT_ALL; setText(''); });
-            ['current', 'past'].forEach(initSwipe);
-            renderCategories();
-            applyProductFilter();
+
+            const past = document.getElementById('past-archives');
+            past.classList.toggle('hidden', YEARS.length < 2);
+            // 今年找不到、歷年才有：帶著同樣的條件過去
+            document.getElementById('go-past').addEventListener('click', () => {
+                setFilter('past', { ...filters.current });
+                past.open = true;
+                past.scrollIntoView({ block: 'start' });
+            });
         }
 
         /* ----- 產品列表 ----- */
@@ -795,7 +836,7 @@
             const page = pageState[section] = Math.min(Math.max(pageState[section], 1), pages);
 
             const grid = document.getElementById(`${section}-collab-content`);
-            grid.replaceChildren(...entries.slice((page - 1) * perPage, page * perPage).map(e => createCollabCard(e.item)));
+            grid.replaceChildren(...entries.slice((page - 1) * perPage, page * perPage).map(e => createCollabCard(e.item, section === 'past' && currentPastYear === ALL_YEARS ? e.year : '')));
             grid.classList.toggle('is-paged', pages > 1);
 
             document.querySelectorAll(`[data-pager="${section}"]`).forEach(pager => {
