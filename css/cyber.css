@@ -142,10 +142,13 @@ body::after {
 .box-kb { container-type: inline-size; height: 220px; }
 #kb { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
 #kb:active { cursor: grabbing; }
+/* 亂碼背景（js/fx.js）：中間壓暗，讓鍵盤和零件名稱清楚 */
+.glitch-bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; -webkit-mask: radial-gradient(ellipse 58% 75% at 52% 50%, rgb(0 0 0 / 0.12) 45%, #000 100%); mask: radial-gradient(ellipse 58% 75% at 52% 50%, rgb(0 0 0 / 0.12) 45%, #000 100%); }
+.has-glitch .lines { display: none; }
 .lines i { position: absolute; background: var(--hatch); }
 .lines i:nth-child(1) { right: 0; top: 0; width: 34%; height: 22%; }
 .lines i:nth-child(2) { left: 0; bottom: 0; width: 22%; height: 26%; }
-.motto { position: absolute; left: 4%; top: 4%; font: 700 5.6cqw/1.1 "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; color: var(--panel); -webkit-text-stroke: 2px #62626b; paint-order: stroke fill; }
+.motto { position: absolute; left: 4%; top: 4%; font: 700 5.6cqw/1.1 "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; color: var(--panel); -webkit-text-stroke: max(1.2px, 0.036em) #85858f; paint-order: stroke fill; }
 
 /* ---- 每格標題 ---- */
 .sec-head { /* 整條細線，左端一段主題色 */
@@ -188,10 +191,14 @@ body::after {
 .collab-grid img { opacity: 1; }
 .collab-grid > *:hover, .collab-grid > *:focus-visible { border-color: rgb(var(--c)); }
 @media (hover: hover) { /* 滑鼠移上去：整張反成主題色 */
-    .collab-grid > *:hover { background-color: rgb(var(--c)); --b: var(--black); }
-    .collab-grid > *:hover :is(.card-title, p, .promo, .promo *) { color: var(--black) !important; }
-    .collab-grid > *:hover :is(.promo, .promo button) { border-color: var(--black); }
+    :root:not(.fx) .collab-grid > *:hover { background-color: rgb(var(--c)); --b: var(--black); }
+    :is(:root:not(.fx) .collab-grid > *:hover, .px-on) :is(.card-title, p, .promo, .promo *) { color: var(--black) !important; }
+    :is(:root:not(.fx) .collab-grid > *:hover, .px-on) :is(.promo, .promo button) { border-color: var(--black); }
 }
+/* 像素切換（js/fx.js）：黃色方塊鋪在文字後面 */
+.collab-grid > * { position: relative; }
+.collab-grid > * > div { position: relative; }
+.px { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .card-title { font-family: var(--mono); font-weight: 700 !important; letter-spacing: 0; }
 .card-type { background: var(--black); color: #d5d4d1; border: 0; font: 400 0.75rem/1 var(--mono); letter-spacing: 0; padding: 0.3rem 0.45rem; }
 .card-type::before { content: '<'; } .card-type::after { content: '>'; }
