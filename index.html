@@ -614,6 +614,36 @@
             }
         }
 
+        const VIDEO_VOLUME = 30; // 影片預設音量（0–100）
+
+        // 影片先靜音載入，開始播放後才調好音量、打開聲音，避免一開始爆音
+        function startVideoSound(frame) {
+            // iPhone／iPad 不允許網頁調音量，開聲音會直接是 100%，所以維持靜音
+            if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return () => {};
+            const origin = 'https://www.youtube-nocookie.com';
+            const send = (msg) => frame.contentWindow?.postMessage(JSON.stringify({ id: 1, channel: 'widget', ...msg }), origin);
+            const cmd = (func, ...args) => send({ event: 'command', func, args });
+            let soundAt = 0;
+            const onMessage = (e) => {
+                if (e.origin !== origin || e.source !== frame.contentWindow) return;
+                let state;
+                try { state = JSON.parse(e.data).info?.playerState; } catch (err) { return; }
+                if (state === 1 && !soundAt) {
+                    soundAt = Date.now();
+                    cmd('setVolume', VIDEO_VOLUME);
+                    cmd('unMute');
+                } else if (state === 2 && soundAt && Date.now() - soundAt < 1000) {
+                    cmd('mute'); // 瀏覽器不准自動出聲而暫停：退回靜音播放
+                    cmd('playVideo');
+                    stop();
+                }
+            };
+            const stop = () => removeEventListener('message', onMessage);
+            addEventListener('message', onMessage);
+            frame.addEventListener('load', () => send({ event: 'listening' }));
+            return stop;
+        }
+
         function openProductVideo(item, videoId, opener) {
             const link = safeUrl(item.link, null);
             const upright = /\/shorts\//.test(item.video); // 一般橫式影片改成上下排
@@ -625,7 +655,7 @@
             box.setAttribute('aria-label', '影片：' + item.name);
             box.innerHTML = `
                 <div class="vm-in">
-                    <div class="vm-play"><iframe src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=1&playsinline=1&rel=0" title="${escapeHTML(item.name)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+                    <div class="vm-play"><iframe src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="${escapeHTML(item.name)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
                     <div class="vm-info">
                         <button type="button" class="vm-x" aria-label="關閉影片"><i class="fa-solid fa-xmark"></i></button>
                         <small>&lt;${escapeHTML(item.type)}&gt; // ${escapeHTML(itemCat(item))}</small>
@@ -641,7 +671,9 @@
 
             const root = document.documentElement;
             const behind = [...document.body.children].filter(el => !el.inert && !['SCRIPT', 'STYLE'].includes(el.tagName));
+            const stopSound = startVideoSound(box.querySelector('iframe'));
             const close = () => {
+                stopSound();
                 removeEventListener('popstate', close);
                 document.removeEventListener('keydown', onKey);
                 box.remove(); // 連播放器一起移除，聲音就會停
