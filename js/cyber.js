@@ -1,4 +1,20 @@
 // 3D 鍵盤分解圖（純 Canvas，沒有用外部套件）。跟產品資料無關，平常不用改
+
+/* ---------- 省電模式：瀏覽器沒開硬體加速、或電腦跑不動時，自動把動畫簡化（html 加上 lite） ---------- */
+const isLite = () => document.documentElement.classList.contains('lite');
+function goLite() {
+    if (isLite()) return;
+    document.documentElement.classList.add('lite');
+    dispatchEvent(new Event('lite'));
+}
+(() => { // 沒有硬體加速的瀏覽器，要不到「跑得快」的 WebGL
+    try {
+        const gl = document.createElement('canvas').getContext('webgl', { failIfMajorPerformanceCaveat: true });
+        if (!gl) goLite();
+        gl?.getExtension('WEBGL_lose_context')?.loseContext();
+    } catch { goLite(); }
+})();
+
 (() => {
     const canvas = document.getElementById('kb');
     if (!canvas) return;
@@ -204,7 +220,7 @@
     function fit() {
         W = canvas.clientWidth; H = canvas.clientHeight;
         if (!W || !H) return;
-        const dpr = Math.min(devicePixelRatio || 1, 2);
+        const dpr = Math.min(devicePixelRatio || 1, isLite() ? 1.25 : 2);
         canvas.width = W * dpr; canvas.height = H * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         narrow = W < 560; tall = H > W; // 縮到左欄變直的時候，零件拆開一點
@@ -229,12 +245,14 @@
             if (Math.abs(dx) > 5) drag.moved = true;
             spin = drag.spin + dx * 0.007;
         }
-        if (e.pointerType === 'mouse' && visible) {
+        if (isLite() && !drag) return; // 省電模式：鍵盤不跟著滑鼠轉，拖曳才轉
+        if (e.pointerType === 'mouse' && visible && !isLite()) {
             aimX = e.clientX / innerWidth - 0.5;
             aimY = e.clientY / innerHeight - 0.5;
         }
-        if (visible) wake();
+        if (visible) { active = performance.now(); wake(); }
     }, { passive: true });
+    addEventListener('scroll', () => { if (visible) wake(); }, { passive: true });
     addEventListener('pointerup', (e) => {
         if (drag && !drag.moved && e.target === canvas) {
             const b = canvas.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
@@ -251,17 +269,23 @@
     addEventListener('pointercancel', () => { drag = null; });
 
     /* ---------- 動畫 ---------- */
-    let last = 0, idle = 0, typed = 0;
+    let last = 0, idle = 0, typed = 0, active = 0, slow = 0, nap = 0;
     function frame(t) {
         if (!visible) { running = false; return; }
+        const gap = t - last;
+        if (gap < (isLite() ? 38 : t - active > 1500 ? 30 : 14)) { requestAnimationFrame(frame); return; } // 一秒最多 60 張（高更新率螢幕也一樣），沒人在動它時 30 張
+        slow = gap > 45 && gap < 400 ? slow + 1 : Math.max(0, slow - 1);
+        if (slow > 25 && !isLite()) goLite(); // 一直跑不動
         const dt = Math.min(0.05, (t - last) / 1000 || 0.016);
         last = t;
         const ease = (v, to, k) => v + (to - v) * (1 - Math.exp(-k * dt));
         const box = canvas.getBoundingClientRect(); // 拆開的程度跟著捲動走：露出越多，拆得越開
         const seen = tall ? 1 : Math.min(1, Math.max(0, ((innerHeight - box.top) / box.height - 0.3) / 0.7));
-        open = ease(open, ready ? seen : 0, 6);
+        const aimOpen = ready ? seen : 0, still = calm || isLite();
+        open = ease(open, aimOpen, 6);
+        if (Math.abs(open - aimOpen) > 0.004) active = t;
         if (!drag) spin = ease(spin, Math.round(spin / (Math.PI * 2)) * Math.PI * 2, 1.2); // 放手後慢慢轉回來
-        yaw = ease(yaw, YAW + aimX * 0.5 + spin + (calm ? 0 : Math.sin(t / 2600) * 0.05), 7);
+        yaw = ease(yaw, YAW + aimX * 0.5 + spin + (still ? 0 : Math.sin(t / 2600) * 0.05), 7);
         pitch = ease(pitch, (tall ? 0.72 : PITCH) + aimY * 0.22, 7);
         let moving = false;
         for (const k of keys) {
@@ -272,19 +296,27 @@
             if (t - typed > 190) { typed = t; press(OWO[step % 2]); if (++step === 3) { step = 0; idle = t; } }
         }
         draw();
-        if (calm && !moving && !drag && Math.abs(yaw - (YAW + aimX * 0.5 + spin)) < 0.002) { running = false; return; }
+        if (moving || drag) active = t;
+        const settled = Math.abs(yaw - (YAW + aimX * 0.5 + spin)) < 0.002 && Math.abs(pitch - (tall ? 0.72 : PITCH) - aimY * 0.22) < 0.002 && Math.abs(open - aimOpen) < 0.004 && Math.abs(spin % (Math.PI * 2)) < 0.01;
+        if (still && settled && !moving && !drag && !step) { // 停下來就不再重畫；省電模式隔幾秒醒來打一次 OWO
+            running = false;
+            clearTimeout(nap);
+            if (!calm) nap = setTimeout(wake, Math.max(200, 4300 - (t - idle)));
+            return;
+        }
         requestAnimationFrame(frame);
     }
     let step = 0;
     function wake() {
         if (running || !visible) return;
         running = true;
-        last = performance.now();
+        last = performance.now() - 40;
         requestAnimationFrame(frame);
     }
 
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }, { threshold: [0, 1] }).observe(canvas); // 捲出畫面就停，省電
     new ResizeObserver(fit).observe(canvas);
+    addEventListener('lite', () => { aimX = aimY = 0; fit(); });
     document.fonts?.ready.then(draw);
     setTimeout(() => { ready = true; idle = performance.now() - 2500; wake(); }, 1300); // 等開場動畫結束再展開
     fit();
@@ -293,7 +325,7 @@
     /* ---------- 開關過往紀錄時，鍵盤滑到左欄／滑回最底下（位置由 cyber.css 決定） ---------- */
     const past = document.getElementById('past-archives');
     past?.querySelector('summary').addEventListener('click', (e) => {
-        if (calm || !document.startViewTransition || !matchMedia('(min-width: 1024px)').matches || document.body.classList.contains('force-mobile')) return;
+        if (calm || isLite() || !document.startViewTransition || !matchMedia('(min-width: 1024px)').matches || document.body.classList.contains('force-mobile')) return;
         e.preventDefault();
         document.startViewTransition(() => { past.open = !past.open; });
     });

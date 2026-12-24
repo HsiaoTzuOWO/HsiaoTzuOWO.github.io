@@ -9,8 +9,8 @@
     const show = (el, delay) => {
         el.classList.remove('pre');
         el.animate(
-            [{ opacity: 0, transform: 'translateY(90px) scale(0.93)' }, { opacity: 1, transform: 'none' }],
-            { duration: 1100, delay, easing: EASE, fill: 'backwards' }
+            [{ opacity: 0, transform: isLite() ? 'translateY(30px)' : 'translateY(90px) scale(0.93)' }, { opacity: 1, transform: 'none' }],
+            { duration: isLite() ? 500 : 1100, delay, easing: EASE, fill: 'backwards' }
         );
         el.querySelectorAll('h2').forEach((h) => setTimeout(decode, delay + 150, h));
     };

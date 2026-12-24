@@ -106,6 +106,7 @@ body::after {
 .ticker { position: relative; z-index: 10; display: flex; margin-top: 2rem; overflow: hidden; background: rgb(var(--yellow)); color: var(--black); font: 900 0.875rem/34px var(--code); letter-spacing: 0.06em; white-space: nowrap; user-select: none; }
 .ticker span { flex: none; animation: ticker 60s linear infinite; }
 .ticker i { margin: 0 1.1rem; font-style: normal; opacity: 0.45; }
+.lite .ticker span { animation-timing-function: steps(1200); } /* 省電模式：一秒 20 格 */
 @keyframes ticker { to { transform: translateX(-100%); } }
 
 /* ---- 個人介紹 ---- */
@@ -142,8 +143,8 @@ body::after {
 .box-kb { container-type: inline-size; height: 220px; }
 #kb { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
 #kb:active { cursor: grabbing; }
-/* 亂碼背景（js/fx.js）：中間壓暗，讓鍵盤和零件名稱清楚 */
-.glitch-bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; -webkit-mask: radial-gradient(ellipse 58% 75% at 52% 50%, rgb(0 0 0 / 0.12) 45%, #000 100%); mask: radial-gradient(ellipse 58% 75% at 52% 50%, rgb(0 0 0 / 0.12) 45%, #000 100%); }
+/* 亂碼背景（js/fx.js） */
+.glitch-bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .has-glitch .lines { display: none; }
 .lines i { position: absolute; background: var(--hatch); }
 .lines i:nth-child(1) { right: 0; top: 0; width: 34%; height: 22%; }

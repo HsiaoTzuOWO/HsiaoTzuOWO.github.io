@@ -28,7 +28,7 @@
             ctx.fillText(c.ch, x + CW / 2, y + CH / 2);
         };
         const fit = () => {
-            const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+            const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio || 1, isLite() ? 1.25 : 2);
             if (!w || !h) return;
             canvas.width = w * dpr; canvas.height = h * dpr;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -37,11 +37,14 @@
             cols = Math.ceil(w / CW); rows = Math.ceil(h / CH);
             cells = Array.from({ length: cols * rows }, () => ({ ch: CHARS[rand(CHARS.length)], rest: REST * (0.35 + Math.random() * 0.65), heat: 0, k: 1 }));
             const a = canvas.getBoundingClientRect(), m = box.querySelector('.motto')?.getBoundingClientRect();
-            if (m) cells.forEach((c, i) => { // 越靠近「虛實共融」越淡，字才讀得清楚，也不會有明顯的邊界
-                const x = a.left + (i % cols + 0.5) * CW, y = a.top + ((i / cols | 0) + 0.5) * CH;
+            const soft = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
+            cells.forEach((c, i) => {
+                const px = (i % cols + 0.5) * CW, py = ((i / cols | 0) + 0.5) * CH;
+                c.k = 0.12 + 0.88 * soft((Math.hypot((px / w - 0.52) / 0.58, (py / h - 0.5) / 0.75) - 0.45) / 0.55); // 中間壓暗，讓鍵盤清楚
+                if (!m) return;
+                const x = a.left + px, y = a.top + py; // 越靠近「虛實共融」越淡，字才讀得清楚，也不會有明顯的邊界
                 const d = Math.hypot(Math.max(m.left - x, 0, x - m.right), Math.max(m.top - y, 0, y - m.bottom));
-                const t = Math.min(1, d / Math.min(110, a.width * 0.2));
-                c.k = 0.16 + 0.84 * t * t * (3 - 2 * t);
+                c.k *= 0.16 + 0.84 * soft(d / Math.min(110, a.width * 0.2));
             });
             cells.forEach((_, i) => paint(i));
         };
@@ -64,13 +67,14 @@
             });
             dirty.forEach(paint);
         };
-        const run = () => { clearInterval(timer); if (visible && !document.hidden) timer = setInterval(tick, 70); };
+        const run = () => { clearInterval(timer); if (visible && !document.hidden) timer = setInterval(tick, isLite() ? 280 : 70); }; // 省電模式跳慢一點
         new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(canvas); // 捲出畫面就停，省電
         document.addEventListener('visibilitychange', run);
+        addEventListener('lite', () => { mouse = null; fit(); run(); });
         new ResizeObserver(fit).observe(canvas);
         document.fonts?.ready.then(fit);
         box.addEventListener('pointermove', (e) => {
-            if (e.pointerType !== 'mouse') return;
+            if (e.pointerType !== 'mouse' || isLite()) return;
             const r = canvas.getBoundingClientRect();
             mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
         }, { passive: true });
